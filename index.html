@@ -108,10 +108,11 @@
   .notice{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
   .notice ul{margin:0;padding-left:18px;font-size:14px;color:#2b3040}
   .notice li+li{margin-top:6px}
-  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-  .linkcard{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;background:#fff;font-weight:700;font-size:14.5px}
-  .linkcard span.ico{font-size:18px}
-  .linkcard small{display:block;font-weight:500;color:var(--sub);font-size:12px}
+  .links{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .linkcard{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-decoration:none;background:#fff;font-weight:700;font-size:13px;letter-spacing:-.02em;line-height:1.35}
+  .linkcard span.ico{font-size:16px;flex:none}
+  .linkcard small{display:block;font-weight:500;color:var(--sub);font-size:11px;margin-top:2px}
+  @media (max-width:760px){.links{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.linkcard{padding:12px;font-size:14px}.linkcard small{font-size:11.5px}}
   footer{border-top:1px solid var(--line);background:#fbfbfd;padding:24px 0 34px;margin-top:10px}
   .biz{font-size:12.5px;color:#4a505e;line-height:1.9}
   .biz b{color:#1b1f2a;font-weight:700}
