@@ -19,6 +19,19 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "렉카연대 24시 긴급출동 서비스 — 전국 대형렉카·AI 음성상담 앱 소개",
+  "description": "렉카연대 24시 긴급출동 서비스 앱 소개 영상. AI 음성상담, 위치 기반 거리·요금 계산, 표준요금계산서 발급.",
+  "thumbnailUrl": "https://i.ytimg.com/vi/n338F6XTxoI/maxresdefault.jpg",
+  "uploadDate": "2026-12-11T00:00:00+09:00",
+  "contentUrl": "https://mokis6440-hue.github.io/assets/app-promo.mp4",
+  "embedUrl": "https://www.youtube.com/embed/n338F6XTxoI",
+  "publisher": { "@type": "Organization", "name": "렉카연대 긴급출동 서비스" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "AutoRepair",
   "name": "렉카연대",
   "legalName": "렉카연대 긴급출동 서비스",
@@ -107,7 +120,27 @@
   .foot-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-size:12.5px}
   .foot-links a{color:#4a505e;text-decoration:none;border-bottom:1px solid #c9cdd8}
   .copy{font-size:12px;color:#7a8090;margin-top:10px}
-  @media (max-width:520px){.hero{padding:26px 0 22px}.btn{flex:1 1 100%;justify-content:center}section{padding:24px 0}}
+
+  /* 앱 소개 (플레이 스토어) */
+  .sec-lead{margin:-6px 0 16px;color:var(--sub);font-size:14px}
+  .app-panel{border:1px solid var(--line);border-radius:18px;background:#0f1116;padding:14px;box-shadow:0 10px 30px rgba(18,20,26,.08)}
+  .video-box{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+  .video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 2px 0;font-size:12.5px;color:#aab0bd}
+  .video-note a{color:#fff;text-decoration:none;border-bottom:1px solid #4b5261;padding-bottom:1px}
+  .store-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0}
+  .btn-play{background:#111318;color:#fff;box-shadow:0 6px 16px rgba(18,20,26,.18)}
+  .btn-play:hover{background:#000}
+  .btn-play .gp{color:#7ee787;font-size:17px;line-height:1}
+  .shots{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+  .shot{margin:0;display:block;text-decoration:none}
+  .shot .ph{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);box-shadow:0 4px 14px rgba(18,20,26,.07);transition:transform .14s ease,box-shadow .14s ease}
+  .shot:hover .ph{transform:translateY(-3px);box-shadow:0 12px 24px rgba(18,20,26,.14)}
+  .shot img{display:block;width:100%;height:auto;aspect-ratio:9/19;object-fit:cover}
+  .shot figcaption{margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--sub);text-align:center;letter-spacing:-.02em}
+  .shot figcaption b{color:var(--ink)}
+  @media (max-width:760px){.shots{grid-template-columns:repeat(3,1fr);gap:9px}.shot figcaption{font-size:11.5px}}
+  @media (max-width:520px){.hero{padding:26px 0 22px}.btn{flex:1 1 100%;justify-content:center}section{padding:24px 0}.app-panel{padding:9px;border-radius:14px}.shots{grid-template-columns:repeat(2,1fr)}.shots .shot:nth-child(5){grid-column:span 2;max-width:52%;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -135,6 +168,48 @@
 </div>
 
 <main class="wrap">
+
+  <section id="app">
+    <h2>렉카연대 <em>24시 앱</em> <span style="font-size:13px;font-weight:600;color:var(--sub)">구글 플레이 스토어 정식 출시</span></h2>
+    <p class="sec-lead">전국 대형렉카·구난·견인을 앱에서 바로 접수하세요. 말로 하는 AI 음성상담, 현재 위치 기준 거리·예상요금 계산, 표준요금계산서 발급까지 한 화면에서 됩니다.</p>
+    <div class="app-panel">
+      <div class="video-box">
+        <iframe src="https://www.youtube.com/embed/n338F6XTxoI?rel=0" title="렉카연대 24시 긴급출동 서비스 앱 소개 영상" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="video-note">
+        <span>▶ 렉카연대 24시 긴급출동 서비스 — 앱 소개 (약 24초)</span>
+        <a href="assets/app-promo.mp4" target="_blank" rel="noopener">유튜브가 열리지 않으면 영상 파일로 보기 (MP4)</a>
+      </div>
+    </div>
+    <div class="store-row">
+      <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=kr.rekka24h.app" target="_blank" rel="noopener"><span class="gp">▶</span> Google Play 스토어에서 설치</a>
+      <a class="btn btn-app" href="https://mokis6440-hue.github.io/rekka-24h/">🚚 24시 앱 웹으로 바로 열기</a>
+      <a class="btn btn-call" href="tel:15994984">☎ 대표번호 1599-4984</a>
+    </div>
+
+    <div class="shots">
+      <figure class="shot">
+        <a class="ph" href="assets/shot-v3-1.png" target="_blank" rel="noopener"><img src="assets/shot-v3-1.webp" width="540" height="1140" loading="lazy" alt="렉카연대 24시 앱 — AI 음성 상담 화면"></a>
+        <figcaption><b>AI 음성 상담</b><br>말로 바로 접수</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="ph" href="assets/shot-v3-2.png" target="_blank" rel="noopener"><img src="assets/shot-v3-2.webp" width="540" height="1140" loading="lazy" alt="렉카연대 24시 앱 — 현재 위치·경로·거리 계산 화면"></a>
+        <figcaption><b>위치·경로 자동</b><br>거리·시간 계산</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="ph" href="assets/shot-v3-3.png" target="_blank" rel="noopener"><img src="assets/shot-v3-3.webp" width="540" height="1140" loading="lazy" alt="렉카연대 24시 앱 — 예상 요금 산출 화면"></a>
+        <figcaption><b>요금 미리 확인</b><br>산출 내역·견적서</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="ph" href="assets/shot-v3-4.png" target="_blank" rel="noopener"><img src="assets/shot-v3-4.webp" width="540" height="1140" loading="lazy" alt="렉카연대 24시 앱 — 차종·타이어 규격별 안내 화면"></a>
+        <figcaption><b>차종·톤수별 안내</b><br>정확한 견적 기준</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="ph" href="assets/shot-v3-5.png" target="_blank" rel="noopener"><img src="assets/shot-v3-5.webp" width="540" height="1140" loading="lazy" alt="렉카연대 24시 앱 — 외국어 자동 번역 상담 화면"></a>
+        <figcaption><b>외국어 자동 번역</b><br>English·中文·日本語·Tiếng Việt</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section id="service">
     <h2>서비스 <em>안내</em></h2>
@@ -166,6 +241,7 @@
     <h2>바로 <em>가기</em></h2>
     <div class="links">
       <a class="linkcard" href="https://mokis6440-hue.github.io/rekka-24h/"><span class="ico">🚚</span><span>렉카연대 24시 앱<small>AI 상담 · 실시간 배차</small></span></a>
+      <a class="linkcard" href="https://play.google.com/store/apps/details?id=kr.rekka24h.app" target="_blank" rel="noopener"><span class="ico">▶</span><span>Google Play 스토어<small>앱 설치 · 소개 영상</small></span></a>
       <a class="linkcard" href="https://blog.naver.com/mokis4984"><span class="ico">📝</span><span>네이버 블로그<small>지역별 출동 후기·정보</small></span></a>
       <a class="linkcard" href="tel:15994984"><span class="ico">📞</span><span>전화 접수<small>1599-4984</small></span></a>
       <a class="linkcard" href="mailto:mokis6440@gmail.com"><span class="ico">✉️</span><span>이메일 문의<small>제휴 · 서류 요청</small></span></a>
