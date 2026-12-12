@@ -1,0 +1,6 @@
+verify/
+_cap_sections.py
+_chrome_deps.py
+_build_gallery.py
+cap_final.py
+verify_v519.py
