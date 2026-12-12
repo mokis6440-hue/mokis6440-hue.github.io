@@ -22,10 +22,10 @@
   "@type": "VideoObject",
   "name": "렉카연대 24시 긴급출동 서비스 — 전국 대형렉카·AI 음성상담 앱 소개",
   "description": "렉카연대 24시 긴급출동 서비스 앱 소개 영상. AI 음성상담, 위치 기반 거리·요금 계산, 표준요금계산서 발급.",
-  "thumbnailUrl": "https://i.ytimg.com/vi/n338F6XTxoI/maxresdefault.jpg",
+  "thumbnailUrl": "https://mokis6440-hue.github.io/assets/app-promo-poster.jpg",
   "uploadDate": "2026-12-11T00:00:00+09:00",
   "contentUrl": "https://mokis6440-hue.github.io/assets/app-promo.mp4",
-  "embedUrl": "https://www.youtube.com/embed/n338F6XTxoI",
+  "url": "https://mokis6440-hue.github.io/",
   "publisher": { "@type": "Organization", "name": "렉카연대 긴급출동 서비스" }
 }
 </script>
@@ -198,6 +198,7 @@
   .app-panel{border:1px solid var(--line);border-radius:18px;background:#0f1116;padding:14px;box-shadow:0 10px 30px rgba(18,20,26,.08)}
   .video-box{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
   .video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border:0}
   .video-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 2px 0;font-size:13px;color:#cfd4de}
   .video-note a{color:#fff;text-decoration:none;border-bottom:1px solid #6b7386;padding-bottom:1px}
   .video-note a:hover{border-bottom-color:#fff}
@@ -248,11 +249,14 @@
     <p class="sec-lead">전국 대형렉카·구난·견인을 앱에서 바로 접수하세요. 말로 하는 AI 음성상담, 현재 위치 기준 거리·예상요금 계산, 표준요금계산서 발급까지 한 화면에서 됩니다.</p>
     <div class="app-panel">
       <div class="video-box">
-        <iframe src="https://www.youtube.com/embed/n338F6XTxoI?rel=0" title="렉카연대 24시 긴급출동 서비스 앱 소개 영상" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <video controls playsinline preload="metadata" poster="assets/app-promo-poster.jpg" title="렉카연대 24시 긴급출동 서비스 앱 소개 영상">
+          <source src="assets/app-promo.mp4" type="video/mp4">
+          브라우저가 동영상을 재생하지 못하면 <a href="assets/app-promo.mp4">영상 파일로 보기</a>를 눌러 주세요.
+        </video>
       </div>
       <div class="video-note">
-        <span>▶ 렉카연대 24시 긴급출동 서비스 — 앱 소개 (약 24초)</span>
-        <a href="assets/app-promo.mp4" target="_blank" rel="noopener">유튜브가 열리지 않으면 영상 파일로 보기 (MP4)</a>
+        <span>▶ 렉카연대 24시 긴급출동 서비스 — 앱 소개 (약 26초)</span>
+        <a href="assets/app-promo.mp4" target="_blank" rel="noopener">영상 파일로 크게 보기 (MP4)</a>
       </div>
     </div>
     <div class="store-row">
