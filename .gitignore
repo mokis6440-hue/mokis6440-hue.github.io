@@ -7,3 +7,5 @@ verify_v519.py
 
 _check_page.py
 _full.py
+verify-live/
+_live_verify.py
