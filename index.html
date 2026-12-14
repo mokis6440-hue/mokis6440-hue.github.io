@@ -60,6 +60,7 @@
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "셀프 견인차(어부바) 배차" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "화물차·법인차 긴급출동" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "출장정비·타이어·배터리·잠금해제" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "이륜차(오토바이) 견인·탁송" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "폐차·사고차 수리 무료견적" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "보험사·물류 제휴 긴급출동망" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "긴급출동 관제·정산 ERP" } }
@@ -73,7 +74,7 @@
   "name": "렉카연대 · 레키와 함께",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Android, Web",
-  "softwareVersion": "v580",
+  "softwareVersion": "v583",
   "url": "https://mokis6440-hue.github.io/rekka-24h/",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "publisher": { "@type": "Organization", "name": "렉카연대 긴급출동 서비스" },
@@ -84,7 +85,10 @@
     "5개국어 AI 통역·가족 모임방 — 영어·중국어·일본어·베트남어 양방향 통역, 3자 상담방",
     "사진 한 장 무료 입점 — 사업자등록증 OCR, 4단계, 전용 페이지·사이트맵 자동 등록",
     "렉카·특장 요금과 현장 서류 — 국토부 표준요금계산서, 구난동의서, 견적·청구서",
-    "기업·물류 B2B 전산 — ERP·DB·API·Webhook, HLS·WebRTC·OCR·STT/TTS, PWA/TWA"
+    "기업·물류 B2B 전산 — ERP·DB·API·Webhook, HLS·WebRTC·OCR·STT/TTS, PWA/TWA",
+    "관리자 문서 — 업무 제휴·플랫폼 정산 약정서 작성, PNG·PDF 저장·공유",
+    "대상별 공지 — 출동기사 전용 / 고객 전용 / 전체 공지를 앱 배너·팝업으로",
+    "이륜차(오토바이) — 견인·탁송, 밧데리충전(이륜차 / 소형차량) 구분 접수"
   ]
 }
 </script>
@@ -633,7 +637,7 @@
         <div><b><em>🚐</em>1톤 ~ 5톤</b><span>포터·봉고·탑차·윙바디</span></div>
         <div><b><em>🚛</em>11톤 ~ 25톤</b><span>대형 화물·트레일러·특장차</span></div>
         <div><b><em>🏗️</em>대형 크레인</b><span>전복·추락·추락 방지 인양</span></div>
-        <div><b><em>🔧</em>출장정비</b><span>타이어·배터리·잠금해제</span></div>
+        <div><b><em>🔧</em>출장정비 · 이륜차</b><span>타이어·잠금해제 · 밧데리충전(소형차량·이륜차) · 오토바이 견인·탁송</span></div>
         <div><b><em>♻️</em>폐차 · 사고차</b><span>무료 견적 · 보험사 서류</span></div>
       </div>
       <ul class="regions">
@@ -655,15 +659,30 @@
 
       <div class="upd-hero">
         <div class="upd-intro">
-          <b>지금 적용된 버전 v580</b><br>
-          도로 CCTV 두 화면 동시 보기, 레키 눈 깜빡임·입 립싱크, 대화창 세로 채움 — 최근 업데이트는 “레키가 더 살아 있게, 화면이 더 넓게” 쪽입니다.
+          <b>지금 적용된 버전 v583</b><br>
+          관리자 문서 세 가지 — 업무 제휴·정산 약정서를 폰에서 작성해 PNG·PDF로 보내고, 공지를 출동기사·고객·전체로 나눠 알리고, 이륜차(오토바이) 견인·탁송과 밧데리충전을 차종별로 구분합니다.
         </div>
         <img src="assets/rekki/rekki-victory.webp" alt="기뻐하며 점프하는 레키" width="560" height="560">
       </div>
 
       <div class="upd-grid">
         <article class="upd">
-          <div class="v"><b>v580</b><time>2026-12-14</time><span class="tag">최신</span></div>
+          <div class="v"><b>v583</b><time>2026-12-14</time><span class="tag">최신</span></div>
+          <h4>약정서 · 대상별 공지 · 이륜차</h4>
+          <p>관리자 [약정서] 탭에서 업무 제휴·플랫폼 정산 약정서를 작성해 고해상도 PNG·PDF로 저장·공유. [공지] 탭은 출동기사 전용·고객 전용·전체로 나눠 등록·삭제하고 앱 배너·팝업으로 표시. 밧데리충전(소형차량/이륜차)과 이륜차(오토바이) 견인·탁송을 등록·견적·접수에서 구분합니다.</p>
+        </article>
+        <article class="upd">
+          <div class="v"><b>v582</b><time>2026-12-14</time><span class="tag">적용</span></div>
+          <h4>정회원 가입 · 1단계 우선 지령</h4>
+          <p>정회원 / 일반회원(무료 입점)을 골라 가입하고, 출동 요청은 정회원 우선 지령(60·120·180초) 뒤 누구나 출동으로 자동 전환. 레키 음성-입-자막 싱크와 생활/견인 모드 분리.</p>
+        </article>
+        <article class="upd">
+          <div class="v"><b>v581</b><time>2026-12-14</time><span class="tag">적용</span></div>
+          <h4>24시간 CCTV 녹화 · 지난 영상 검색</h4>
+          <p>30분·1시간 단위 연속 분할 녹화, 날짜·시간대·이름으로 지난 녹화 검색·재생·저장, 용량 80% 경고와 자동 정리. PC·모바일 장단점 안내와 무료 입점 배너.</p>
+        </article>
+        <article class="upd">
+          <div class="v"><b>v580</b><time>2026-12-14</time><span class="tag">적용</span></div>
           <h4>CCTV 두 화면 · 레키 표정</h4>
           <p>도로 CCTV 2창 동시 보기(폰 위아래·PC 좌우), 음성 대화창 세로 채움, 레키 눈 깜빡임·입 립싱크, 상태별 문짝 로고, 현위치 지도 핀치 확대.</p>
         </article>
