@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.rekka24h.app",
+      "sha256_cert_fingerprints": [
+        "BD:D6:A1:6B:80:D0:C1:66:B7:A0:58:DC:D4:6D:6E:54:87:B0:0C:91:E1:83:B1:33:30:77:A9:85:11:31:6E:52"
+      ]
+    }
+  }
+]
