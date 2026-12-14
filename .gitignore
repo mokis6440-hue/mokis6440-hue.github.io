@@ -4,3 +4,6 @@ _chrome_deps.py
 _build_gallery.py
 cap_final.py
 verify_v519.py
+
+_check_page.py
+_full.py

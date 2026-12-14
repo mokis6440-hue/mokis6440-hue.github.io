@@ -1,8 +1,9 @@
 # 렉카연대 공식 홈페이지 — 검색엔진 | AI 크롤러 전체 허용
-# https://mokis6440-hue.github.io/  (기준일 2026-12-12)
+# https://mokis6440-hue.github.io/  (기준일 2026-12-14 · 렉카연대 · 레키와 함께 전면 개편)
 
 User-agent: *
 Allow: /
+Allow: /assets/
 
 User-agent: Yeti
 Allow: /
