@@ -1,5 +1,5 @@
 # 렉카연대 공식 홈페이지 — 검색엔진 | AI 크롤러 전체 허용
-# https://mokis6440-hue.github.io/  (기준일 2026-12-14 · 렉카연대 · 레키와 함께 전면 개편)
+# https://rekka24h.kr/  (기준일 2026-12-16 · 공식 도메인 rekka24h.kr · v611 판플렛·실시간 TV 반영)
 
 User-agent: *
 Allow: /
@@ -68,5 +68,5 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-Sitemap: https://mokis6440-hue.github.io/sitemap.xml
-Sitemap: https://mokis6440-hue.github.io/rekka-24h/sitemap.xml
+Sitemap: https://rekka24h.kr/sitemap.xml
+Sitemap: https://rekka24h.kr/rekka-24h/sitemap.xml
