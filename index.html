@@ -341,7 +341,33 @@
   .links span{font-size:12px;color:#66798f;font-weight:700}
 
   /* ── v611 신기능 · 시그니처 ── */
-  .sig{display:inline-flex;align-items:center;gap:9px;margin-top:20px;background:linear-gradient(100deg,#0b2a45,#16456a);
+  .tech{display:inline-block;font-size:10.5px;font-weight:800;color:#8496ab;letter-spacing:0;margin-left:5px;white-space:nowrap}
+  .tstack{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .tstack span{font-size:10.5px;font-weight:800;color:#6b7f95;background:#f4f8fc;border:1px solid #e2edf7;
+    padding:4px 8px;border-radius:7px;letter-spacing:0}
+  .tstack b{color:#0f5c86;font-weight:900}
+  /* 폰 목업 자동 슬라이드 */
+  .slider{position:relative;width:100%;max-width:330px;margin:0 auto;border-radius:40px;background:#0b1220;
+    padding:9px;border:1px solid #1c2b3f;box-shadow:0 34px 70px -34px rgba(9,35,60,.55),0 8px 20px -12px rgba(9,35,60,.4)}
+  .slider:after{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:78px;height:6px;
+    border-radius:99px;background:#2a3a50;z-index:3}
+  .slider .ss{position:relative;border-radius:32px;overflow:hidden;background:#eef6ff;aspect-ratio:393/852}
+  .slider .ss img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
+    opacity:0;animation:ssfade 20s infinite}
+  .slider .ss img:nth-child(1){animation-delay:0s}
+  .slider .ss img:nth-child(2){animation-delay:5s}
+  .slider .ss img:nth-child(3){animation-delay:10s}
+  .slider .ss img:nth-child(4){animation-delay:15s}
+  @keyframes ssfade{0%{opacity:0}2%{opacity:1}23%{opacity:1}26%{opacity:0}100%{opacity:0}}
+  .scap{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+  .scap span{font-size:11px;font-weight:900;color:#0f5c86;background:#eef8ff;border:1px solid #d3ecfc;padding:5px 10px;border-radius:999px}
+  .v611-top{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,3.4vw,46px);align-items:center;margin-bottom:clamp(20px,3vw,34px)}
+  .v611-top ul{display:grid;gap:10px;margin-top:14px}
+  .v611-top li{position:relative;padding-left:26px;font-size:14px;color:#2c3f55;font-weight:800}
+  .v611-top li:before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:50%;
+    background:linear-gradient(180deg,#38bdf8,#0284c7);box-shadow:0 0 0 4px rgba(56,189,248,.14)}
+  .v611-top li .tech{display:block;margin:3px 0 0 -26px;padding-left:26px;font-size:10.5px;color:#8496ab}
+      .sig{display:inline-flex;align-items:center;gap:9px;margin-top:20px;background:linear-gradient(100deg,#0b2a45,#16456a);
     color:#ffd479;font-weight:900;font-size:13.5px;letter-spacing:-.01em;padding:10px 16px;border-radius:999px;
     box-shadow:0 12px 26px -16px rgba(11,42,69,.9)}
   .sig span{width:7px;height:7px;border-radius:50%;background:#ffd479;flex:none}
@@ -383,6 +409,11 @@
   .pam .pb a{margin-left:auto;font-size:12px;font-weight:900;color:#0f5c86;background:#eef8ff;border:1px solid #d3ecfc;
     padding:6px 11px;border-radius:999px;white-space:nowrap}
   .pamact{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .head .pam-rekki{display:none}
+  @media(min-width:900px){
+    .head .pam-rekki{display:block;position:absolute;right:-158px;top:-14px;width:150px;height:auto;
+      filter:drop-shadow(0 14px 18px rgba(11,42,69,.22));animation:bob 6.4s ease-in-out infinite}
+  }
 
   /* ── footer ── */
   footer{background:#061c2e;color:#b9cfe1;padding:34px 0 26px;font-size:12.5px}
@@ -408,6 +439,8 @@
     .feat.rev .fcopy{order:0}
     .upd-grid{grid-template-columns:repeat(2,1fr)}
     .new6{grid-template-columns:repeat(2,1fr)}
+    .v611-top{grid-template-columns:1fr;gap:20px}
+    .v611-top .slider{max-width:300px}
     .vwrap{grid-template-columns:1fr}
     .pams{grid-template-columns:1fr}
     .steps{grid-template-columns:repeat(2,1fr)}
@@ -450,7 +483,7 @@
   <div class="wrap top-in">
     <a class="brand" href="https://rekka24h.kr/">
       <img src="assets/rekki/logo-circle.webp" alt="렉카연대 로고" width="38" height="38">
-      <span><b>렉카연대</b><small>레키와 함께 · <span class="dom">rekka24h.kr</span></small></span>
+      <span><b>렉카연대</b><small>레키와 함께<span class="dom"> · rekka24h.kr</span></small></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#new611">v611 신기능</a>
@@ -524,36 +557,65 @@
         <h2>이번 <em>v611</em>에서 달라진 것</h2>
         <p>대문이 TV가 되고, 속보가 끼어들고, 사고를 그 자리에서 제보합니다. 20개 채널은 말로 열립니다.</p>
       </div>
+
+      <div class="v611-top">
+        <div>
+          <div class="slider">
+            <div class="ss">
+              <img src="assets/shots/v611-gate.webp" width="786" height="1704" alt="렉카연대 24시 앱 v611 대문 — 실시간 TV 모니터와 20개 채널 타일, 공식 시그니처" loading="lazy">
+              <img src="assets/shots/v611-tv.webp" width="786" height="1704" alt="대문 실시간 TV — YTN·연합뉴스TV·KBS 뉴스·무료영화·홍보영상 채널 바" loading="lazy">
+              <img src="assets/shots/v611-report.webp" width="786" height="1704" alt="실시간 사고제보 — 공개 범위 공지와 [영상 제보]·[문자·사진 제보] 두 탭" loading="lazy">
+              <img src="assets/shots/v611-sos.webp" width="786" height="1704" alt="긴급 비상콜 — 1599-4984·112·119·1588-2504 한 화면 원터치" loading="lazy">
+            </div>
+          </div>
+          <div class="scap"><span>대문 실시간 TV</span><span>실시간 TV 채널</span><span>사고제보 2탭</span><span>긴급 비상콜</span></div>
+        </div>
+        <div>
+          <h3 style="font-size:clamp(19px,2.3vw,27px);font-weight:900">말로 다 하는 앱, 이제 <em style="font-style:normal;color:var(--sky-d)">TV까지</em></h3>
+          <ul>
+            <li>대문을 톡 누르면 뉴스 생방송·무료영화·홍보영상이 앱 안에서
+              <span class="tech">HLS 재생 · YouTube Live 임베드 · 채널 순환 보드</span></li>
+            <li>새 긴급 제보가 오면 재생을 끊고 1순위 속보
+              <span class="tech">Edge KV 폴링 · 180초 자막 티커 · 음성 브리핑</span></li>
+            <li>사고는 그 자리에서 제보, 댓글은 0.3초에 걸러집니다
+              <span class="tech">Vision AI 요약 · OpenAI Moderation · GPS 태깅</span></li>
+            <li>1599-4984·112·119·1588-2504를 한 화면에서
+              <span class="tech">tel: 원터치 · 4번호 통합 · 위치 동시 전송</span></li>
+            <li>20개 채널을 말로 열고, 레키와 실시간 통화
+              <span class="tech">WebRTC 초저지연 · OpenAI Realtime · Intent 라우팅</span></li>
+          </ul>
+        </div>
+      </div>
       <div class="new6">
         <article class="nv hot">
           <div class="nb"><i>📺</i><b>대문 실시간 TV</b><u>NEW</u></div>
           <p>대문 맨 위 모니터를 톡 누르면 앱을 나가지 않고 <b>YTN · 연합뉴스TV · KBS 뉴스 생방송</b>, 유튜브 공식 무료영화, 렉카연대 홍보영상이 그 자리에서 바뀌어 재생됩니다.</p>
-          <div class="chips"><em>채널 바·리모컨</em><em>전체화면</em></div>
+          <div class="tstack"><span><b>HLS</b> 재생</span><span>YouTube Live</span><span>채널 순환 보드</span></div>
         </article>
         <article class="nv hot">
           <div class="nb"><i>🚨</i><b>1순위 긴급 속보</b><u>NEW</u></div>
           <p>TV·광고를 보는 중에도 새 긴급 제보가 오면 <b>재생을 끊고 1순위로 자동 재생</b>, 끝나면 보던 화면으로 저절로 돌아옵니다. 위치·사고내용 요약이 <b>3분(180초)</b> 교통정보 자막으로 흐릅니다.</p>
-          <div class="chips"><em>자동 끼어들기</em><em>3분 자막</em></div>
+          <div class="tstack"><span><b>Edge KV</b> 폴링</span><span>180초 자막 티커</span><span>음성 브리핑</span></div>
         </article>
         <article class="nv hot">
           <div class="nb"><i>🎥</i><b>실시간 사고제보 2탭</b><u>NEW</u></div>
           <p>[영상 제보]·[문자·사진 제보] 두 탭으로 접수합니다. AI가 영상·사진·GPS를 분석해 안내방송 톤 요약을 만들고, 현장 실시간 댓글은 <b>0.3초</b>에 유해·스팸을 자동 차단합니다.</p>
-          <div class="chips"><em>송출범위 공지</em><em>AI 요약</em></div>
+          <div class="tstack"><span><b>Vision AI</b> 요약</span><span><b>0.3s</b> Moderation</span><span>GPS 태깅</span></div>
         </article>
         <article class="nv">
           <div class="nb"><i>☎️</i><b>긴급 비상콜 한 화면</b><u>NEW</u></div>
           <p><b>1599-4984 · 112 경찰 · 119 소방 · 1588-2504 고속도로 상황실</b>을 원터치로 고르고, 같은 화면에서 사고제보까지 올립니다.</p>
-          <div class="chips"><em>4번호</em><em>원터치</em></div>
+          <div class="tstack"><span><b>tel:</b> 원터치</span><span>4번호 통합</span></div>
         </article>
         <article class="nv">
           <div class="nb"><i>🎙️</i><b>20개 말로 다 하는 멀티앱</b><u>NEW</u></div>
           <p>20개 채널이 <b>안내영상 · 글 설명 · [▷ 바로 실행]</b>으로 이어집니다. 말로 시키면 그 화면이 그대로 열리고, <b>레키 실시간 음성상담</b>은 끼어들어도 이어집니다.</p>
-          <div class="chips"><em>20채널</em><em>바로 실행</em><em>음성상담</em></div>
+          <div class="tstack"><span><b>WebRTC</b> 초저지연</span><span>OpenAI Realtime</span></div>
         </article>
         <article class="nv">
           <div class="nb"><i>🧾</i><b>그대로 있는 핵심</b></div>
           <p>국토부 <b>표준요금계산서·구난동의서</b>, 사진 한 장 차종·쪼인트 판독, 고속도로 CCTV 60곳·전국 관제, <b>무료 입점 0원</b>, 5개국어 통역이 그대로 있습니다.</p>
-          <div class="chips"><em>표준요금</em><em>CCTV</em><em>무료 입점</em><em>5개국어</em></div>
+          <div class="tstack"><span><b>표준요금 엔진</b></span><span>ITS OpenAPI</span><span><b>PWA/TWA</b></span></div>
         </article>
       </div>
     </div>
@@ -575,12 +637,13 @@
           <h3>레키와 <em>말로 대화</em><br>생활 모드 · 견인 모드</h3>
           <p>생활 모드에서는 맛집·날씨·번역을, 견인 모드에서는 사고·고장·견인·요금을 받아 줍니다. 실시간 음성대화라 끼어들어 말해도 이어집니다.</p>
           <ul class="flist">
-            <li>실시간 WebRTC 음성대화 <span>— 전화처럼 주고받기</span></li>
-            <li>만능 카메라 <span>— 경고등·파손·특장차·번호판, 등록증 자동 인식</span></li>
+            <li>초고속 레키 실시간 음성대화 <span class="tech">(WebRTC 실시간 AI)</span> <span>— 전화처럼 주고받기</span></li>
+            <li>만능 카메라 <span class="tech">(Vision AI · 다국어 OCR)</span> <span>— 경고등·파손·특장차·번호판, 등록증 자동 인식</span></li>
             <li>시간·날씨 3D 유리 UI <span>— 낮·노을·밤, 비·눈에 반응하는 대화창</span></li>
             <li>레키가 읽어드려요 <span>— 설명서·안내문 음성 낭독</span></li>
           </ul>
           <div class="fmeta"><span>생활/견인 모드</span><span>실시간 음성</span><span>사진 판독</span></div>
+          <div class="tstack"><span><b>WebRTC</b> 초저지연</span><span>OpenAI Realtime</span><span>GPT 두뇌 · 도구 실행</span></div>
         </div>
         <div class="phone-wrap">
           <div class="phone"><div class="scr"><img src="assets/shots/shot-home.webp" alt="레키가 인사하는 렉카연대 24시 앱 첫 화면"></div><span class="cap">첫 화면 · 레키</span></div>
@@ -600,6 +663,7 @@
             <li>무제한 상황실 멀티뷰, 예약 녹화 5·10·15·30분, 사진 저장</li>
           </ul>
           <div class="fmeta"><span>LIVE</span><span>멀티뷰</span><span>녹화·저장</span></div>
+          <div class="tstack"><span><b>국토부 ITS</b> OpenAPI</span><span>HLS 스트리밍</span><span>지도 타일 · 예약 녹화</span></div>
         </div>
         <div class="phone-wrap">
           <div class="phone"><div class="scr"><img src="assets/shots/shot-cctv.webp" alt="서해안고속도로 CCTV를 앱에서 실시간 재생하는 화면"></div><span class="cap">도로 CCTV 라이브</span></div>
@@ -619,6 +683,7 @@
             <li>기사–고객 실시간 추적 링크, 경유지 지도 <span>— 출발·경유 4곳·도착</span></li>
           </ul>
           <div class="fmeta"><span>레이더 핀</span><span>위치 ON/OFF</span><span>추적 링크</span></div>
+          <div class="tstack"><span><b>GPS Live</b></span><span>Edge KV Sync</span><span>실시간 추적 링크</span></div>
         </div>
         <div class="phone-wrap">
           <div class="phone"><div class="scr"><img src="assets/shots/shot-geo.webp" alt="현위치와 지도, 주변 출동 접수 버튼이 보이는 위치 화면"></div><span class="cap">현위치 · 위치기반</span></div>
@@ -638,6 +703,7 @@
             <li>모임방 단톡 자동 번역, 가족 안심 위치</li>
           </ul>
           <div class="fmeta"><span>5개국어</span><span>3자 상담방</span><span>가족 위치</span></div>
+          <div class="tstack"><span><b>STT/TTS</b> 5개국어</span><span>OpenAI 번역</span><span>실시간 방 동기화</span></div>
         </div>
         <div class="phone-wrap">
           <div class="phone"><div class="scr"><img src="assets/shots/shot-translate.webp" alt="외국인 집중 모드 양방향 통역 화면"></div><span class="cap">외국인 집중 모드</span></div>
@@ -658,6 +724,7 @@
             <li>전국 제휴업체 우선 배차</li>
           </ul>
           <div class="fmeta"><span>입점비 0원</span><span>OCR</span><span>사이트맵 자동</span></div>
+          <div class="tstack"><span><b>Vision OCR</b></span><span>서버리스 DB</span><span>sitemap · SEO 자동</span></div>
         </div>
         <div class="phone-wrap">
           <div class="phone"><div class="scr"><img src="assets/shots/shot-shop.webp" alt="업체·고객등록 4단계 안내 화면"></div><span class="cap">업체·고객등록 4단계</span></div>
@@ -678,6 +745,7 @@
             <li>실시간 유가 · 타이어 공기압(PSI)</li>
           </ul>
           <div class="fmeta"><span>표준요금계산서</span><span>구난동의서</span><span>견적·청구</span></div>
+          <div class="tstack"><span><b>표준요금 엔진</b></span><span>PNG/PDF 렌더</span><span>전자서명 · 서버 기록</span></div>
         </div>
         <div class="phone-wrap">
           <div class="phone"><div class="scr"><img src="assets/shots/shot-fee.webp" alt="표준요금계산서와 구난동의서를 고르는 화면"></div><span class="cap">요금 · 서류</span></div>
@@ -697,6 +765,7 @@
             <li>무제한 다중 관제 · 회사 코드 · 명부 CSV</li>
           </ul>
           <div class="fmeta"><span>API·Webhook</span><span>1MB대 PWA</span><span>무제한 관제</span></div>
+          <div class="tstack"><span><b>REST API</b> · Webhook</span><span>Cloudflare Workers</span><span><b>PWA/TWA</b></span></div>
         </div>
         <div class="phone-wrap">
           <div class="phone"><div class="scr"><img src="assets/shots/shot-chat.webp" alt="5톤 견인요금을 표준요금으로 계산해 답하는 레키 대화 화면"></div><span class="cap">레키 견적 답변</span></div>
@@ -719,6 +788,7 @@
         <div class="step"><i>3</i><b>출동</b><span>실시간 위치 추적 링크</span></div>
         <div class="step"><i>4</i><b>서류</b><span>계산서 · 구난동의서</span></div>
       </div>
+      <div class="tstack" style="justify-content:center"><span><b>음성 Intent</b> 라우팅</span><span>GPS 배차</span><span>실시간 추적 링크</span><span>PNG/PDF 서류</span></div>
     </div>
   </section>
 
@@ -738,6 +808,7 @@
         <div><b><em>🔧</em>출장정비 · 이륜차</b><span>타이어·잠금해제 · 밧데리충전(소형차량·이륜차) · 오토바이 견인·탁송</span></div>
         <div><b><em>♻️</em>폐차 · 사고차</b><span>무료 견적 · 보험사 서류</span></div>
       </div>
+      <div class="tstack" style="justify-content:center;margin-top:16px"><span><b>차종·특장 DB</b></span><span>표준요금 엔진</span><span>배차 관제 API</span><span>보험사 서류 자동화</span></div>
       <ul class="regions">
         <li class="key">서울</li><li class="key">경기</li><li class="key">인천</li>
         <li>부산</li><li>대구</li><li>광주</li><li>대전</li><li>울산</li><li>세종</li>
@@ -781,10 +852,12 @@
   <!-- ── 판플렛 ── -->
   <section class="sec" id="pamphlet">
     <div class="wrap">
-      <div class="head">
+      <div class="head" style="position:relative">
         <span class="kicker">Pamphlet v611</span>
         <h2>최신 <em>판플렛</em> 내려받기</h2>
         <p>카톡·문자로 보내는 세로형과 인쇄·B2B용 가로형입니다. 저장해서 그대로 쓰시면 됩니다.</p>
+        <img src="assets/rekki/rekki-victory.webp" alt="기뻐하며 v611 판플렛을 소개하는 레키" width="560" height="560"
+             class="pam-rekki" loading="lazy">
       </div>
       <div class="pams">
         <article class="pam">
