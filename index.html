@@ -8,7 +8,7 @@
 <meta name="description" content="렉카연대 레키와 함께 · 미래를 보다, 미래를 산다! 파란 대형렉카 레키가 안내하는 렉카연대 24시 앱 — 대문 실시간 TV(YTN·연합뉴스TV·KBS·유튜브·라디오), 1순위 긴급 속보 3분 자막, 실시간 사고제보 2탭, 긴급 비상콜(1599-4984·112·119·1588-2504), 원링크 3자 관제(가입 없이 코드 하나), 통합 2분할 CCTV+내 위치·기사·고객·행정구역 경계, 전국 레이더 관제, 20개 말로 다 하는 멀티앱, AI 음성상담·표준요금계산서까지 한 화면에서. 공식 rekka24h.kr · 대표 1599-4984.">
 <meta name="keywords" content="렉카연대, 레키, rekka24h.kr, 렉카, 대형렉카, 긴급출동, 구난, 견인, 24시 렉카, 전국 렉카, 실시간 TV, 긴급 속보, 사고제보, 긴급 비상콜, 112, 119, 1588-2504, 20개 멀티앱, AI 음성상담, 도로 CCTV, 실시간 관제, 5개국어 통역, 무료 입점, 표준요금계산서, 구난동의서, 물류 관제, 렉카 ERP, 1599-4984">
 <link rel="canonical" href="https://rekka24h.kr/">
-<meta name="theme-color" content="#0ea5e9">
+<meta name="theme-color" content="#EFF6FF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="렉카연대 · 레키와 함께">
 <meta property="og:title" content="렉카연대 · 레키와 함께 | 전국 24시간 렉카·구난·견인 1599-4984">
@@ -497,7 +497,7 @@
       <span><b>렉카연대</b><small>레키와 함께<span class="dom"> · rekka24h.kr</span></small></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#new611">v611 신기능</a>
+      <a href="#new611">v614 신기능</a>
       <a href="#features">7가지 기능</a>
       <a href="#video">홍보영상</a>
       <a href="#pamphlet">판플렛</a>
@@ -560,13 +560,13 @@
     </div>
   </div>
 
-  <!-- ── v611 신기능 ── -->
+  <!-- ── v614 신기능 ── -->
   <section class="sec" id="new611">
     <div class="wrap">
       <div class="head">
-        <span class="kicker">What's new in v611</span>
-        <h2>이번 <em>v611</em>에서 달라진 것</h2>
-        <p>대문이 TV가 되고, 속보가 끼어들고, 사고를 그 자리에서 제보합니다. 20개 채널은 말로 열립니다.</p>
+        <span class="kicker">What's new in v614</span>
+        <h2>이번 <em>v614</em>에서 달라진 것</h2>
+        <p>원링크 3자 관제, 통합 2분할(CCTV·행정경계 지도), 전국 레이더, 모니터 유튜브·라디오까지 — 20개 채널은 그대로 말로 열립니다.</p>
       </div>
 
       <div class="v611-top">
@@ -1033,8 +1033,6 @@
     </div>
   </section>
 
-</main>
-
 <footer>
   <div class="wrap">
     <div class="fbrand"><img src="assets/rekki/logo-circle.webp" alt="" width="30" height="30">렉카연대 · 레키와 함께</div>
@@ -1057,6 +1055,211 @@
     <p class="copy">© 2026 렉카연대 긴급출동 서비스. 전국 24시 대형렉카 · 구난 · 견인 · 긴급출동. 요금은 국토교통부 표준요금표 기준이며 현장 상황에 따라 달라질 수 있습니다.</p>
   </div>
 </footer>
+
+</main>
+
+
+<nav class="rk-dots" id="rk-dots" aria-label="페이지 이동"></nav>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     v615 — 책장 넘기듯 한 화면씩 넘기는 페이지 (사장님 지시)
+       · 폰: 위로 밀면 다음 장이 아래에서 책장처럼 펴지며 올라온다(scroll-snap y)
+       · PC(넓은 화면): 마우스 휠·좌우 화살표·오른쪽 도트로 다음 장이 오른쪽에서
+         왼쪽으로 넘어온다(scroll-snap x + 살짝의 rotateY 원근)
+       · 한 장이 화면보다 길면 그 장 안에서 그대로 스크롤된다(잘림·막힘 없음)
+       · 단추·링크 클릭은 절대 가로막지 않는다(캡처 단계에서 a 태그만 골라 처리)
+     ══════════════════════════════════════════════════════════════════════════ -->
+<style id="rk-deck-style">
+  /* ── 폰: 세로 책장 ─────────────────────────────────────────────── */
+  @media (max-width: 999px) {
+    html { scroll-snap-type: y proximity; scroll-padding-top: 70px; scroll-behavior: smooth; }
+    #main > section, #main > footer { scroll-snap-align: start; scroll-margin-top: 70px; }
+    #main > section, #main > footer {
+      transition: transform .62s cubic-bezier(.2, .72, .24, 1), opacity .5s ease, box-shadow .5s ease;
+      transform-origin: center top;
+      backface-visibility: hidden;
+    }
+    #main > section:not(.rk-in) { transform: perspective(1200px) rotateX(-5.5deg) translateY(12px); opacity: .62; }
+    #main > section.rk-in { transform: none; opacity: 1; box-shadow: 0 -18px 44px -30px rgba(10, 45, 80, .5); }
+    #main > footer:not(.rk-in) { opacity: .75; }
+    #main > footer.rk-in { opacity: 1; }
+  }
+  /* ── PC: 가로 책장(오른쪽 → 왼쪽) ───────────────────────────────── */
+  @media (min-width: 1000px) and (min-height: 540px) {
+    html, body { height: 100%; overflow: hidden; }
+    body { display: flex; flex-direction: column; }
+    header.top { position: relative; flex: 0 0 auto; }
+    #main {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; flex-direction: row;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      perspective: 1600px; perspective-origin: 50% 46%;
+      scrollbar-width: none; overscroll-behavior-x: contain;
+    }
+    #main::-webkit-scrollbar { display: none; }
+    #main > section, #main > footer {
+      flex: 0 0 100vw; width: 100vw; height: 100%; max-height: 100%;
+      overflow-y: auto; overflow-x: hidden; scroll-snap-align: center;
+      scrollbar-width: thin;
+      transition: transform .66s cubic-bezier(.2, .72, .24, 1), opacity .5s ease, box-shadow .5s ease;
+      backface-visibility: hidden; transform-style: preserve-3d;
+    }
+    #main > section:not(.rk-in), #main > footer:not(.rk-in) {
+      transform: rotateY(8.5deg) scale(.96) translateX(-14px); opacity: .5;
+      box-shadow: -26px 0 60px -34px rgba(10, 45, 80, .55);
+    }
+    #main > section.rk-in, #main > footer.rk-in { transform: none; opacity: 1; }
+    /* 넓은 화면에서는 안쪽 여백을 조금 줄여 한 장에 들어오게 */
+    #main > section > .wrap, #main > footer > .wrap { padding-top: clamp(18px, 3vh, 40px); padding-bottom: clamp(18px, 3vh, 40px); }
+  }
+
+  /* PC — 첫 장(히어로)이 한 화면에 들어오게 살짝 조인다(스크롤 없이) */
+  @media (min-width: 1000px) and (min-height: 540px) {
+    .hero { padding-top: clamp(12px, 2.2vh, 30px); padding-bottom: clamp(10px, 1.8vh, 24px); }
+    .hero h1 { font-size: clamp(30px, 3.1vw, 48px); line-height: 1.14; }
+    .hero .lead { font-size: clamp(13px, 1.05vw, 16px); }
+    .hero .mock, .hero .phone, .hero .hero-mock { max-height: calc(100dvh - 220px); }
+    #main > section#rekkiapp { overflow-y: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #main > section, #main > footer { transition: none !important; transform: none !important; }
+  }
+  /* ── 오른쪽 페이지 도트(PC) ─────────────────────────────────────── */
+  .rk-dots { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 90;
+    display: none; flex-direction: column; gap: 8px; padding: 8px 6px; border-radius: 999px;
+    background: rgba(255, 255, 255, .72); border: 1px solid rgba(227, 237, 247, .95);
+    box-shadow: 0 10px 26px -18px rgba(10, 45, 80, .5);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .rk-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+    background: rgba(11, 42, 69, .22); transition: height .24s ease, background-color .24s ease, transform .2s ease; }
+  .rk-dots button:hover { transform: scale(1.25); }
+  .rk-dots button.on { height: 24px; background-image: linear-gradient(180deg, #38bdf8, #0369a1); }
+  @media (min-width: 1000px) and (min-height: 540px) { .rk-dots { display: flex; } }
+</style>
+<script>
+(function () {
+  'use strict';
+  var main = document.getElementById('main');
+  var dots = document.getElementById('rk-dots');
+  if (!main) return;
+  function panels() {
+    return [].slice.call(main.children).filter(function (n) {
+      return n.tagName === 'SECTION' || n.tagName === 'FOOTER';
+    });
+  }
+  var P = panels();
+  function isPC() { try { return matchMedia('(min-width: 1000px) and (min-height: 540px)').matches; } catch (e) { return false; } }
+  function padTop() { try { return parseInt(getComputedStyle(document.documentElement).scrollPaddingTop, 10) || 0; } catch (e) { return 0; } }
+  function nearest() {
+    var best = 0, bestD = 1e9;
+    for (var i = 0; i < P.length; i++) {
+      var r = P[i].getBoundingClientRect();
+      var d = isPC() ? Math.abs(r.left + r.width / 2 - window.innerWidth / 2)
+                     : Math.abs(r.top + r.height / 2 - window.innerHeight / 2);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(P.length - 1, i));
+    var p = P[i]; if (!p) return;
+    if (isPC()) main.scrollTo({ left: p.offsetLeft, behavior: 'smooth' });
+    else window.scrollTo({ top: Math.max(0, p.getBoundingClientRect().top + window.pageYOffset - padTop()), behavior: 'smooth' });
+  }
+  window.rkDeckGo = go;
+  window.rkDeckNearest = nearest;
+
+  /* 도트 */
+  if (dots) {
+    P.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      var h = p.querySelector('h1, h2');
+      var lb = (h ? h.textContent : (p.id || '')).replace(/\s+/g, ' ').trim().slice(0, 24);
+      b.setAttribute('aria-label', (i + 1) + '번째 화면 ' + lb);
+      b.addEventListener('click', function () { go(i); });
+      dots.appendChild(b);
+    });
+  }
+  function paintDots() {
+    if (!dots) return;
+    var k = nearest();
+    [].forEach.call(dots.children, function (b, i) { b.classList.toggle('on', i === k); });
+  }
+
+  /* 지금 보이는 장에만 '펴진' 상태(책장 넘김 모션) */
+  var io = null;
+  function observe() {
+    if (io) { try { io.disconnect(); } catch (e) {} }
+    io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.intersectionRatio > 0.34) e.target.classList.add('rk-in');
+        else if (!e.isIntersecting) e.target.classList.remove('rk-in');
+      });
+      paintDots();
+    }, { threshold: [0, 0.34, 0.7], root: isPC() ? main : null });
+    P.forEach(function (p) { io.observe(p); });
+    var k = nearest();
+    if (P[k]) P[k].classList.add('rk-in');
+  }
+  observe();
+
+  /* 메뉴 링크(#앵커) → 장 넘김으로 */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = (a.getAttribute('href') || '').slice(1);
+    if (!id) return;
+    for (var i = 0; i < P.length; i++) {
+      if (P[i].id === id) { ev.preventDefault(); go(i); return; }
+    }
+  }, true);
+
+  /* PC — 세로 휠을 가로 장 넘김으로 (장 안 스크롤이 남아 있으면 그쪽이 먼저) */
+  var locked = 0;
+  main.addEventListener('wheel', function (ev) {
+    if (!isPC()) return;
+    var panel = ev.target && ev.target.closest ? ev.target.closest('section, footer') : null;
+    if (panel && panel.scrollHeight > panel.clientHeight + 4) {
+      var atTop = panel.scrollTop <= 1;
+      var atBot = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2;
+      if ((ev.deltaY > 0 && !atBot) || (ev.deltaY < 0 && !atTop)) return;
+    }
+    if (Math.abs(ev.deltaY) < 4 && Math.abs(ev.deltaX) < 4) return;
+    ev.preventDefault();
+    var now = Date.now();
+    if (now < locked) return;
+    locked = now + 680;
+    go(nearest() + (ev.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  /* PC — 좌우 화살표·PageUp/Down */
+  document.addEventListener('keydown', function (ev) {
+    if (!isPC()) return;
+    var t = ev.target;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if (ev.key === 'ArrowRight' || ev.key === 'PageDown' || ev.key === ' ') { ev.preventDefault(); go(nearest() + 1); }
+    else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); go(nearest() - 1); }
+    else if (ev.key === 'Home') { ev.preventDefault(); go(0); }
+    else if (ev.key === 'End') { ev.preventDefault(); go(P.length - 1); }
+  }, false);
+
+  var rt = 0;
+  function relayout() {
+    clearTimeout(rt);
+    rt = setTimeout(function () { observe(); paintDots(); }, 160);
+  }
+  window.addEventListener('resize', relayout);
+  window.addEventListener('orientationchange', relayout);
+  main.addEventListener('scroll', function () {
+    clearTimeout(rt);
+    rt = setTimeout(paintDots, 90);
+  }, { passive: true });
+  document.addEventListener('DOMContentLoaded', relayout);
+  paintDots();
+})();
+</script>
 
 </body>
 </html>
