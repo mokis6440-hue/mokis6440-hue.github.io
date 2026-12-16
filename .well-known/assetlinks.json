@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "kr.rekka24h.app",
       "sha256_cert_fingerprints": [
-        "BD:D6:A1:6B:80:D0:C1:66:B7:A0:58:DC:D4:6D:6E:54:87:B0:0C:91:E1:83:B1:33:30:77:A9:85:11:31:6E:52"
+        "BD:D6:A1:6B:80:D0:C1:66:B7:A0:58:DC:D4:6D:6E:54:87:B0:0C:91:E1:83:B1:33:30:77:A9:85:11:31:6E:52",
+        "5D:27:9A:6D:E8:B1:E9:23:A4:3C:EB:02:FB:8E:C6:C1:A2:D8:37:50:9A:1D:C0:4A:DA:86:5D:DC:07:07:E4:F9"
       ]
     }
   }
