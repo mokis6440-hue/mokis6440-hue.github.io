@@ -837,11 +837,13 @@
         <p>최신 홍보영상(v16b)입니다. 재생이 안 되면 아래 버튼으로 유튜브에서 보세요.</p>
       </div>
       <div class="vwrap">
-        <div class="vframe">
+        <div class="vframe" id="vframe" data-yt="sx9fMo-tPLI" data-title="렉카연대 24시 홍보영상 — 레키가 말로 다 합니다">
           <iframe src="https://www.youtube-nocookie.com/embed/sx9fMo-tPLI?rel=0&amp;playsinline=1"
             title="렉카연대 24시 홍보영상 — 16채널·유튜브·네이버까지 말로 다 합니다"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+          <span class="vfs-hit" role="button" tabindex="0" aria-label="홍보영상 — 누르면 큰 화면(전체화면)으로 봅니다"></span>
+          <button type="button" class="vfs-open" id="vfs-open" aria-label="홍보영상 전체화면으로 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V5.6A1.6 1.6 0 0 1 5.6 4H9"/><path d="M20 15v3.4A1.6 1.6 0 0 1 18.4 20H15"/><path d="M20 9V5.6A1.6 1.6 0 0 0 18.4 4H15"/><path d="M4 15v3.4A1.6 1.6 0 0 0 5.6 20H9"/></svg><span>전체화면</span></button>
         </div>
         <div class="vcopy">
           <h3 style="font-size:clamp(19px,2.2vw,26px);font-weight:900">레키가 말로 다 합니다</h3>
@@ -853,6 +855,7 @@
           </ul>
           <div class="cta">
             <a class="btn btn-call" href="https://youtu.be/sx9fMo-tPLI" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
+            <button type="button" class="btn btn-app" id="vfs-open2">전체화면으로 보기</button>
             <a class="btn btn-app" href="https://rekka24h.kr/rekka-24h/">24시 앱 열기</a>
           </div>
         </div>
@@ -1271,6 +1274,324 @@
   }, { passive: true });
   document.addEventListener('DOMContentLoaded', relayout);
   paintDots();
+})();
+</script>
+
+<style id="rk-vfs-style">
+/* ══ v625 — 홍보영상 전체화면(모달) · PC·TV·모든 폰 가로/세로에서 영상 100% 꽉 참 ·
+      상하단 컨트롤은 3초 뒤 자동 숨김, 한 번 터치하거나 마우스를 움직이면 다시 표시 ══ */
+.vframe .vfs-hit{position:absolute;inset:0;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vframe .vfs-open{position:absolute;right:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.55);background:rgba(8,20,36,.8);color:#fff;font:900 12px/1 Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vframe .vfs-open svg{width:15px;height:15px}
+.vframe .vfs-open:active{transform:scale(.96)}
+html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
+#rk-vfs{position:fixed;inset:0;width:100vw;height:100dvh;z-index:99990;background:#000;display:none;color:#fff;
+  font-family:Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#rk-vfs.on{display:block}
+#rk-vfs[hidden]{display:none!important}
+#rk-vfs .vfs-frame{position:absolute;inset:0;background:#000}
+#rk-vfs .vfs-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+#rk-vfs .vfs-tap{position:absolute;inset:0;z-index:5;background:transparent;pointer-events:none;cursor:pointer}
+#rk-vfs.vfs-hide .vfs-tap{pointer-events:auto}
+#rk-vfs .vfs-top{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;align-items:center;gap:8px;
+  padding:max(10px,env(safe-area-inset-top,0px)) 14px 14px;
+  background:linear-gradient(180deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.5) 65%,rgba(0,0,0,0) 100%);
+  transition:opacity .28s ease,transform .28s ease}
+#rk-vfs .vfs-top b{flex:1 1 auto;min-width:0;font-size:14px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#rk-vfs .vfs-bot{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 14px max(12px,env(safe-area-inset-bottom,0px));
+  background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.5) 65%,rgba(0,0,0,0) 100%);
+  transition:opacity .28s ease,transform .28s ease}
+#rk-vfs.vfs-hide .vfs-top{opacity:0;transform:translateY(-100%);pointer-events:none}
+#rk-vfs.vfs-hide .vfs-bot{opacity:0;transform:translateY(100%);pointer-events:none}
+#rk-vfs.vfs-hide{cursor:none}
+#rk-vfs .vfs-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 14px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.35);background:rgba(12,24,40,.78);color:#fff;
+  font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;cursor:pointer}
+#rk-vfs .vfs-b svg{width:17px;height:17px;flex:0 0 auto}
+#rk-vfs .vfs-b.on{background:#0ea5e9;border-color:#7dd3fc;color:#fff}
+#rk-vfs .vfs-b:active{transform:scale(.96)}
+#rk-vfs:fullscreen{width:100vw!important;height:100vh!important;background:#000}
+#rk-vfs::backdrop{background:#000}
+@media (orientation:landscape) and (max-height:520px){
+  #rk-vfs .vfs-top{padding:max(6px,env(safe-area-inset-top,0px)) 12px 8px}
+  #rk-vfs .vfs-top b{font-size:12.5px}
+  #rk-vfs .vfs-b{height:34px;min-width:34px;padding:0 11px;font-size:12px;border-radius:10px}
+  #rk-vfs .vfs-b svg{width:15px;height:15px}
+  #rk-vfs .vfs-bot{gap:8px;padding:8px 12px max(8px,env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:900px){
+  #rk-vfs .vfs-top{padding:18px 26px 22px;gap:12px}
+  #rk-vfs .vfs-top b{font-size:19px}
+  #rk-vfs .vfs-b{height:48px;min-width:48px;padding:0 20px;font-size:15px;border-radius:14px;gap:8px}
+  #rk-vfs .vfs-b svg{width:20px;height:20px}
+  #rk-vfs .vfs-bot{gap:14px;padding:22px 26px 20px}
+}
+</style>
+
+<script id="rk-vfs-js">
+/* ══ v625 — 홍보영상 전체화면(모달)을 우리 홈페이지 틀 안에서만 크게 · 유튜브 iframe 이 폰 화면을
+      뺏어가는 네이티브 전체화면(allowfullscreen)은 걷어 내고, 3초 자동 숨김 컨트롤(터치·마우스로 다시 표시),
+      [↻ 가로 전체화면] = requestFullscreen() + screen.orientation.lock('landscape') ══ */
+(function () {
+  'use strict';
+  if (window.__rkVfs625) return;
+  window.__rkVfs625 = 1;
+  var HIDE_MS = 3000;
+  var S = { hide: 0, lastMove: 0, playing: 1, muted: 0, built: 0 };
+  function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
+  function de() { return document.documentElement; }
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function vf() { return $('vframe') || document.querySelector('.vframe'); }
+  function VID() { var f = vf(); return (f && f.getAttribute('data-yt')) || 'sx9fMo-tPLI'; }
+  function TITLE() { var f = vf(); return (f && f.getAttribute('data-title')) || '렉카연대 24시 홍보영상'; }
+
+  var SVG_LAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 9.5A7.5 7.5 0 0 1 19 7.2"/><path d="M19.5 3.6v3.9h-3.9"/><path d="M19.5 14.5A7.5 7.5 0 0 1 5 16.8"/><path d="M4.5 20.4v-3.9h3.9"/></svg>';
+  var SVG_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  var SVG_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.2"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.2"/></svg>';
+  var SVG_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.6v14.8L19.5 12z"/></svg>';
+  var SVG_SND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.6 8.4a5 5 0 0 1 0 7.2"/><path d="M18.4 5.8a9 9 0 0 1 0 12.4"/></svg>';
+  var SVG_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>';
+
+  /* 유튜브 iframe 이 스스로 전체화면을 열어 폰 화면을 뺏어가지 못하게 — allowfullscreen 을 걷어 낸다 */
+  function guardIframes() {
+    var list = document.querySelectorAll('iframe');
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      if (f.hasAttribute('allowfullscreen')) f.removeAttribute('allowfullscreen');
+      if (f.hasAttribute('webkitallowfullscreen')) f.removeAttribute('webkitallowfullscreen');
+      var al = f.getAttribute('allow');
+      if (al && /fullscreen/i.test(al)) f.setAttribute('allow', al.replace(/\s*;?\s*fullscreen/ig, '').replace(/^\s*;\s*/, ''));
+      try { if (f.allowFullscreen === true) f.allowFullscreen = false; } catch (e) {}
+    }
+  }
+
+  function build() {
+    if (S.built) return;
+    S.built = 1;
+    var d = document.createElement('div');
+    d.id = 'rk-vfs';
+    d.hidden = true;
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-label', '렉카연대 24시 홍보영상 — 큰 화면');
+    d.innerHTML =
+      '<div class="vfs-frame" id="vfs-frame"></div>'
+      + '<div class="vfs-tap" id="vfs-tap" aria-hidden="true"></div>'
+      + '<div class="vfs-top"><b id="vfs-title"></b>'
+      + '<button type="button" class="vfs-b" id="vfs-land" aria-pressed="false" aria-label="가로 전체화면 — 화면을 가로로 꽉 채워 봅니다">' + SVG_LAND + '<span id="vfs-land-lb">가로 전체화면</span></button>'
+      + '<button type="button" class="vfs-b" id="vfs-x" aria-label="닫기">' + SVG_X + '<span>닫기</span></button>'
+      + '</div>'
+      + '<div class="vfs-bot">'
+      + '<button type="button" class="vfs-b on" id="vfs-play" aria-label="일시정지">' + SVG_PAUSE + '<span id="vfs-play-lb">일시정지</span></button>'
+      + '<button type="button" class="vfs-b" id="vfs-mute" aria-label="음소거">' + SVG_SND + '<span id="vfs-mute-lb">소리</span></button>'
+      + '</div>';
+    document.body.appendChild(d);
+    $('vfs-tap').addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); wake(); });
+    $('vfs-x').addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); close(); });
+    $('vfs-land').addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); toggleFull(); });
+    $('vfs-play').addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); togglePlay(); });
+    $('vfs-mute').addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); toggleMute(); timeoutWake(); });
+  }
+
+  function frameEl() { var f = $('vfs-frame'); return f ? f.querySelector('iframe') : null; }
+  function ytCmd(func, args) {
+    var f = frameEl();
+    if (!f || !f.contentWindow) return false;
+    try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*'); return true; } catch (e) { return false; }
+  }
+  function ytPing() {
+    var f = frameEl();
+    if (!f || !f.contentWindow) return;
+    try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (e) {}
+  }
+  function paint() {
+    var pb = $('vfs-play'), mb = $('vfs-mute'), lb = $('vfs-land-lb'), land = $('vfs-land');
+    if (pb) {
+      pb.innerHTML = (S.playing ? SVG_PAUSE : SVG_PLAY) + '<span id="vfs-play-lb">' + (S.playing ? '일시정지' : '재생') + '</span>';
+      pb.setAttribute('aria-label', S.playing ? '일시정지' : '재생');
+      pb.classList.toggle('on', !!S.playing);
+    }
+    if (mb) {
+      mb.innerHTML = (S.muted ? SVG_MUTE : SVG_SND) + '<span id="vfs-mute-lb">' + (S.muted ? '음소거됨' : '소리') + '</span>';
+      mb.setAttribute('aria-label', S.muted ? '음소거 해제' : '음소거');
+      mb.classList.toggle('on', !!S.muted);
+    }
+    var fs = !!(fsEl() && fsEl().id === 'rk-vfs');
+    if (land) {
+      land.classList.toggle('on', fs);
+      land.setAttribute('aria-pressed', fs ? 'true' : 'false');
+      land.setAttribute('aria-label', fs ? '전체화면 닫기 — 원래 화면으로' : '가로 전체화면 — 화면을 가로로 꽉 채워 봅니다');
+    }
+    if (lb) lb.textContent = fs ? '전체화면 닫기' : '가로 전체화면';
+  }
+  function clearHide() { if (S.hide) { clearTimeout(S.hide); S.hide = 0; } }
+  function armHide() {
+    clearHide();
+    var d = $('rk-vfs');
+    if (!d || d.hidden) return;
+    S.hide = setTimeout(function () {
+      S.hide = 0;
+      var d2 = $('rk-vfs');
+      if (d2 && !d2.hidden) { d2.classList.add('vfs-hide'); try { d2.style.cursor = 'none'; } catch (e) {} }
+    }, HIDE_MS);
+  }
+  function wake() {
+    var d = $('rk-vfs');
+    if (!d || d.hidden) return;
+    d.classList.remove('vfs-hide');
+    try { d.style.cursor = ''; } catch (e) {}
+    armHide();
+  }
+  function timeoutWake() { setTimeout(wake, 0); }
+
+  function lockLand() {
+    try {
+      var so = screen.orientation || screen.webkitOrientation;
+      if (so && so.lock) { var p = so.lock('landscape'); if (p && p.catch) p.catch(function () {}); }
+    } catch (e) {}
+  }
+  function toggleFull() {
+    var d = $('rk-vfs'); if (!d) return false;
+    var fe = fsEl();
+    if (fe) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} return false; }
+    var req = d.requestFullscreen || d.webkitRequestFullscreen;
+    if (!req) return false;
+    try {
+      var p = req.call(d, { navigationUI: 'hide' });
+      if (p && p.then) p.then(function () { lockLand(); wake(); paint(); })['catch'](function () {});
+      else { lockLand(); wake(); paint(); }
+    } catch (e2) {}
+    return true;
+  }
+  function onFsChange() {
+    var fe = fsEl();
+    if (fe && fe.id !== 'rk-vfs') {
+      /* 남의 전체화면(유튜브 iframe 등)은 거두고 우리 모달 안에서 크게 보여 준다 */
+      try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+      var d0 = $('rk-vfs');
+      if (d0 && d0.hidden) open();
+      return;
+    }
+    de().classList.toggle('rk-vfs-fs', !!(fe && fe.id === 'rk-vfs'));
+    if (fe && fe.id === 'rk-vfs') { lockLand(); wake(); }
+    else if (!fe) { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e2) {} }
+    paint();
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
+  function open() {
+    build();
+    var d = $('rk-vfs'); if (!d) return;
+    if (!d.hidden) { wake(); return; }
+    d.hidden = false;
+    void d.offsetWidth;
+    d.classList.add('on');
+    d.classList.remove('vfs-hide');
+    $('vfs-title').textContent = TITLE();
+    var o = ''; try { if (location.origin && location.origin !== 'null') o = '&origin=' + encodeURIComponent(location.origin); } catch (e0) {}
+    var src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(VID())
+      + '?rel=0&modestbranding=1&playsinline=1&autoplay=1&enablejsapi=1&hl=ko' + o;
+    $('vfs-frame').innerHTML = '<iframe src="' + src + '" title="' + TITLE().replace(/"/g, '&quot;')
+      + '" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe>';
+    var fr = frameEl();
+    if (fr) {
+      fr.addEventListener('load', function () { ytPing(); setTimeout(ytPing, 500); setTimeout(ytPing, 1400); });
+      setTimeout(ytPing, 400); setTimeout(ytPing, 1100);
+    }
+    S.playing = 1; S.muted = 0;
+    paint();
+    de().classList.add('rk-vfs-on');
+    guardIframes();
+    /* 원래 작은 모니터의 영상은 잠시 멈춘다(소리 겹침 방지) */
+    try { var of = document.querySelector('.vframe iframe'); if (of && of.contentWindow) of.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); } catch (e1) {}
+    wake();
+  }
+  function close() {
+    var d = $('rk-vfs'); if (!d) return;
+    if (fsEl() && fsEl().id === 'rk-vfs') { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+    d.classList.remove('on', 'vfs-hide');
+    d.hidden = true;
+    clearHide();
+    var fr = $('vfs-frame'); if (fr) fr.innerHTML = '';
+    de().classList.remove('rk-vfs-on');
+  }
+  function togglePlay() {
+    S.playing = S.playing ? 0 : 1;
+    ytCmd(S.playing ? 'playVideo' : 'pauseVideo');
+    paint();
+    wake();
+  }
+  function toggleMute() {
+    S.muted = S.muted ? 0 : 1;
+    ytCmd(S.muted ? 'mute' : 'unMute');
+    paint();
+    wake();
+  }
+
+  /* 깨우기 — 터치·마우스·휠·키 */
+  function anyOpen() { var d = $('rk-vfs'); return !!(d && !d.hidden); }
+  function onAct() { if (!anyOpen()) return; wake(); }
+  function onMove() {
+    if (!anyOpen()) return;
+    var now = Date.now();
+    if (now - S.lastMove < 140) return;
+    S.lastMove = now;
+    wake();
+  }
+  document.addEventListener('pointerdown', onAct, true);
+  document.addEventListener('touchstart', onAct, { capture: true, passive: true });
+  document.addEventListener('mousemove', onMove, true);
+  document.addEventListener('pointermove', onMove, true);
+  document.addEventListener('wheel', onAct, { capture: true, passive: true });
+  document.addEventListener('keydown', function (ev) {
+    if (!anyOpen()) return;
+    if (ev.key === 'Escape' && !fsEl()) { close(); return; }
+    wake();
+  }, true);
+  window.addEventListener('message', function (ev) {
+    var o = String(ev.origin || '');
+    if (o.indexOf('youtube.com') < 0 && o.indexOf('youtube-nocookie.com') < 0) return;
+    var d = null; try { d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data; } catch (e) { return; }
+    if (!d || String(d.event) !== 'onStateChange') return;
+    if (d.info === 1) { S.playing = 1; paint(); }
+    else if (d.info === 2 || d.info === 0) { S.playing = 0; paint(); }
+  }, false);
+  window.addEventListener('resize', function () { if (anyOpen()) wake(); });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { if (anyOpen()) wake(); }, 260); });
+  document.addEventListener('load', function (ev) { if (ev.target && ev.target.tagName === 'IFRAME') guardIframes(); }, true);
+  setInterval(guardIframes, 1200);
+
+  function bindOpeners() {
+    var hit = document.querySelector('.vfs-hit'), b1 = $('vfs-open'), b2 = $('vfs-open2');
+    if (hit && !hit.__vfs) { hit.__vfs = 1; hit.addEventListener('click', function (ev) { ev.preventDefault(); open(); }); hit.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } }); }
+    if (b1 && !b1.__vfs) { b1.__vfs = 1; b1.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); open(); }); }
+    if (b2 && !b2.__vfs) { b2.__vfs = 1; b2.addEventListener('click', function (ev) { ev.preventDefault(); open(); }); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { bindOpeners(); guardIframes(); });
+  else { bindOpeners(); guardIframes(); }
+  setTimeout(function () { bindOpeners(); guardIframes(); }, 600);
+
+  window.rkVfs = {
+    open: open, close: close, wake: wake, toggleFull: toggleFull,
+    state: function () {
+      var d = $('rk-vfs'), fr = frameEl(), fe = fsEl();
+      function rect(e) { if (!e) return null; var r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; }
+      var top = d ? d.querySelector('.vfs-top') : null, bot = d ? d.querySelector('.vfs-bot') : null;
+      return {
+        open: anyOpen(), hidden: !!(d && d.classList.contains('vfs-hide')),
+        fullscreen: fe ? (fe.id || fe.tagName) : '', landLabel: ($('vfs-land-lb') || {}).textContent || '',
+        vw: window.innerWidth, vh: window.innerHeight,
+        modal: rect(d), frame: rect(fr), top: rect(top), bot: rect(bot),
+        topOp: top ? +(+getComputedStyle(top).opacity).toFixed(2) : null,
+        botOp: bot ? +(+getComputedStyle(bot).opacity).toFixed(2) : null,
+        iframeHasAllowFs: fr ? fr.hasAttribute('allowfullscreen') : null,
+        iframeAllow: fr ? fr.getAttribute('allow') : null
+      };
+    }
+  };
 })();
 </script>
 
