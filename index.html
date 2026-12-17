@@ -368,13 +368,12 @@
     border-radius:99px;background:#2a3a50;z-index:3}
   .slider .ss{position:relative;border-radius:32px;overflow:hidden;background:#eef6ff;aspect-ratio:393/852}
   .slider .ss img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
-    opacity:0;animation:ssfade 25s infinite}
+    opacity:0;animation:ssfade 20s infinite}
   .slider .ss img:nth-child(1){animation-delay:0s}
   .slider .ss img:nth-child(2){animation-delay:5s}
   .slider .ss img:nth-child(3){animation-delay:10s}
   .slider .ss img:nth-child(4){animation-delay:15s}
-  .slider .ss img:nth-child(5){animation-delay:20s}
-  @keyframes ssfade{0%{opacity:0}2%{opacity:1}18%{opacity:1}20%{opacity:0}100%{opacity:0}}
+  @keyframes ssfade{0%{opacity:0}2%{opacity:1}23%{opacity:1}26%{opacity:0}100%{opacity:0}}
   .scap{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
   .scap span{font-size:11px;font-weight:900;color:#0f5c86;background:#eef8ff;border:1px solid #d3ecfc;padding:5px 10px;border-radius:999px}
   .v611-top{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,3.4vw,46px);align-items:center;margin-bottom:clamp(20px,3vw,34px)}
@@ -589,13 +588,12 @@
           <div class="slider">
             <div class="ss">
               <img src="assets/shots/v783-gate.webp" width="786" height="1704" alt="렉카연대 24시 v783e 첫 화면 3층 — 유리 폴더 탭, 맨 위 큰 모니터(놀고 있는 3D 레키 | 내 위치 CCTV 2분할), 대표 6칸, 맨 아래 검색·앱 전체·한국어" loading="lazy">
-              <img src="assets/shots/v783-karaoke.webp" width="786" height="1704" alt="레키 노래방 — 보라색 무대, 곡을 선택해 주세요, 마이크 게인·반주·에코 세로 유리 막대, 장르 칩·곡 검색 가로 막대바" loading="lazy">
               <img src="assets/shots/v783-obs.webp" width="786" height="1704" alt="공개 라이브 전국관제 — 고객·기사·4984 역할과 ENG, 전국 지도 핀, 출동대기·출동중·이동중·대형·윙바디·크레인·도로 돌발 범례, 전국·내주변·CCTV·카메라·4종 버튼" loading="lazy">
               <img src="assets/shots/v783-cctv.webp" width="786" height="1704" alt="도로 CCTV — 1줄 헤더(도로 CCTV·모니터·2-1 목록·2-2 설명서)와 실시간 모니터 + 4채널 상황실 4+1, 내 위치 탐색반경 15km 지도" loading="lazy">
               <img src="assets/shots/v783-apps.webp" width="786" height="1704" alt="앱 전체 64개 — 바탕에 꺼내기·이름 검색, CCTV·요금계산·카메라·레키·내차등록 등 64개 앱 서랍" loading="lazy">
             </div>
           </div>
-          <div class="scap"><span>유리 폴더 · 첫 화면 3층</span><span>레키 노래방 · 다크</span><span>공개 라이브 전국관제 4종</span><span>도로 CCTV · 상황실 4+1</span><span>앱 전체 64개</span></div>
+          <div class="scap"><span>유리 폴더 · 첫 화면 3층</span><span>공개 라이브 전국관제 4종</span><span>도로 CCTV · 상황실 4+1</span><span>앱 전체 64개</span></div>
         </div>
         <div>
           <h3 style="font-size:clamp(19px,2.3vw,27px);font-weight:900">한 화면은 <em style="font-style:normal;color:var(--sky-d)">비우고</em>, 필요한 것만 <em style="font-style:normal;color:var(--sky-d)">제자리</em>에</h3>
@@ -1152,6 +1150,10 @@
   }
 
   /* PC — 첫 장(히어로)이 한 화면에 들어오게 살짝 조인다(스크롤 없이) */
+  @media (min-width: 1000px) and (min-height: 540px) {
+    /* v783e — 신기능 섹션 폰 목업이 한 화면에 들어오게 */
+    .v611-top .slider { max-width: min(250px, 26vh); }
+  }
   @media (min-width: 1000px) and (min-height: 540px) {
     .hero { padding-top: clamp(12px, 2.2vh, 30px); padding-bottom: clamp(10px, 1.8vh, 24px); }
     .hero h1 { font-size: clamp(30px, 3.1vw, 48px); line-height: 1.14; }
