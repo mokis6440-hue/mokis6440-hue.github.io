@@ -85,7 +85,7 @@
     "내 주변 CCTV — 1화면 꽉 채우기·4분할·내위치+CCTV 지도·핀치 줌·2단 터치 전체화면·채널 스와이프 접기",
     "라디오 5테마·스피커 음소거, 유튜브 전용 모니터 + 긴급 사고제보",
     "실시간 출동 위치 한 화면 2분할 — 고객용·기사님용 위치 확인·내 위치 보내기",
-    "올인원 홍보영상 v16b (1분 39초) — 레이저 대문·2·3·4분할·표준계산서·CCTV·실시간 위치",
+    "올인원 홍보영상 v16b 최종본 (1분 54초 · 플레이스토어 안내 엔딩) — 레이저 대문·2·3·4분할·표준계산서·CCTV·실시간 위치",
     "대문 실시간 TV — YTN·연합뉴스TV·KBS 뉴스 생방송, 유튜브 공식 채널·일반 검색, 라디오(FM·트로트·드라이브·7080·K-POP), 렉카연대 홍보영상",
     "1순위 긴급 속보 — 재생 중 자동 끼어들기, 끝나면 원래 화면 복귀, 3분(180초) 교통정보 자막",
     "실시간 사고제보 2탭 — 영상 제보 / 문자·사진 제보, AI 안내방송 톤 요약, 0.3초 댓글 차단",
@@ -399,9 +399,11 @@
 
   /* ── 영상 ── */
   .vwrap{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(20px,3.4vw,46px);align-items:center}
-  .vframe{position:relative;border-radius:26px;overflow:hidden;background:#0b1220;aspect-ratio:9/16;width:100%;
-    max-width:330px;margin:0 auto;box-shadow:0 30px 60px -32px rgba(9,35,60,.62);border:1px solid #1c2b3f}
+  /* v631 — 사장님 최종 승인본(올인원 v16b 합본 · 1280×720)은 16:9 그대로 보여 준다(세로 폰 틀에 가두지 않음) */
+  .vframe{position:relative;border-radius:26px;overflow:hidden;background:#0b1220;aspect-ratio:16/9;width:100%;
+    max-width:560px;margin:0 auto;box-shadow:0 30px 60px -32px rgba(9,35,60,.62);border:1px solid #1c2b3f}
   .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1220;display:block}
   .vcopy ul{display:grid;gap:8px;margin-top:16px}
   .vcopy li{font-size:13.5px;color:#2c3f55;font-weight:800;padding-left:24px;position:relative}
   .vcopy li:before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:50%;
@@ -632,7 +634,7 @@
         </article>
         <article class="nv">
           <div class="nb"><i>🧾</i><b>그대로 있는 핵심 + 홍보영상 v16b</b></div>
-          <p>국토부 <b>표준요금계산서·구난동의서</b>, AI 카메라 판독, 고속도로 CCTV·전국 관제, <b>무료 입점 0원</b>, 5개국어 통역이 그대로 있습니다. 오늘의 진화를 담은 <b>올인원 홍보영상 v16b(1분 39초)</b>도 함께 보세요.</p>
+          <p>국토부 <b>표준요금계산서·구난동의서</b>, AI 카메라 판독, 고속도로 CCTV·전국 관제, <b>무료 입점 0원</b>, 5개국어 통역이 그대로 있습니다. 오늘의 진화를 담은 <b>올인원 홍보영상 v16b 최종본(1분 54초)</b>도 함께 보세요.</p>
           <div class="tstack"><span><b>표준요금 엔진</b></span><span>ITS OpenAPI</span><span><b>홍보영상 v16b</b></span></div>
         </article>
       </div>
@@ -840,15 +842,14 @@
     <div class="wrap">
       <div class="head">
         <span class="kicker">Promo film</span>
-        <h2>1분 39초로 보는 <em>렉카연대 24시</em></h2>
-        <p>최신 올인원 홍보영상은 <b>v16b (1분 39초 · 1080p)</b>입니다. 아래 영상은 유튜브에 올린 같은 영상이고, <b>24시 앱 대문 모니터 「홍보영상」</b> 채널과 아래 버튼에서도 바로 보실 수 있습니다. 재생이 안 되면 아래 버튼으로 유튜브에서 보세요.</p>
+        <h2>1분 54초로 보는 <em>렉카연대 24시</em></h2>
+        <p>최신 올인원 홍보영상은 <b>v16b 최종본 (1분 54초 · 1280×720)</b>입니다. 맨 끝에 <b>플레이스토어 안내</b>가 붙은 사장님 승인본 한 편만 싣습니다 — 지난 홍보영상은 내렸습니다. <b>24시 앱 대문 모니터 「홍보영상」</b> 채널과 아래 버튼에서도 바로 보실 수 있습니다.</p>
       </div>
       <div class="vwrap">
-        <div class="vframe" id="vframe" data-yt="sx9fMo-tPLI" data-title="렉카연대 24시 홍보영상 — 레키가 말로 다 합니다">
-          <iframe src="https://www.youtube-nocookie.com/embed/sx9fMo-tPLI?rel=0&amp;playsinline=1"
-            title="렉카연대 24시 홍보영상 — 16채널·유튜브·네이버까지 말로 다 합니다"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+        <div class="vframe" id="vframe" data-mp4="https://rekka24h.kr/rekka-24h/assets/rekka-promo-allinone-v16b-final.mp4" data-poster="https://rekka24h.kr/rekka-24h/assets/rekka-promo-poster-v1.jpg" data-title="렉카연대 24시 홍보영상 최종본 — 레키가 말로 다 합니다">
+          <video id="vframe-v" src="https://rekka24h.kr/rekka-24h/assets/rekka-promo-allinone-v16b-final.mp4"
+            poster="https://rekka24h.kr/rekka-24h/assets/rekka-promo-poster-v1.jpg" preload="metadata" playsinline
+            aria-label="렉카연대 24시 홍보영상 최종본(1분 54초) — 누르면 큰 화면으로 봅니다"></video>
           <span class="vfs-hit" role="button" tabindex="0" aria-label="홍보영상 — 누르면 큰 화면(전체화면)으로 봅니다"></span>
           <button type="button" class="vfs-open" id="vfs-open" aria-label="홍보영상 전체화면으로 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9V5.6A1.6 1.6 0 0 1 5.6 4H9"/><path d="M20 15v3.4A1.6 1.6 0 0 1 18.4 20H15"/><path d="M20 9V5.6A1.6 1.6 0 0 0 18.4 4H15"/><path d="M4 15v3.4A1.6 1.6 0 0 0 5.6 20H9"/></svg><span>전체화면</span></button>
         </div>
@@ -863,8 +864,7 @@
             <li>대표번호 1599-4984 · 공식 홈페이지 rekka24h.kr</li>
           </ul>
           <div class="cta">
-            <a class="btn btn-app" href="https://rekka24h.kr/rekka-24h/assets/rekka-promo-allinone-v16b.mp4" target="_blank" rel="noopener">▶ 최신 v16b 영상 보기 (1분 39초)</a>
-            <a class="btn btn-call" href="https://youtu.be/sx9fMo-tPLI" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
+            <a class="btn btn-app" href="https://rekka24h.kr/rekka-24h/assets/rekka-promo-allinone-v16b-final.mp4" target="_blank" rel="noopener">▶ 최종본 영상 보기 (1분 54초)</a>
             <button type="button" class="btn btn-app" id="vfs-open2">전체화면으로 보기</button>
             <a class="btn btn-app" href="https://rekka24h.kr/rekka-24h/">24시 앱 열기</a>
           </div>
@@ -929,7 +929,7 @@
         <article class="upd next">
           <div class="v"><b>v680</b><time>2026-12-16</time><span class="tag">최신</span></div>
           <h4>상하 2배열 레이저 대문 · 3D 레키 · 표준계산서·만능카메라 · CCTV·라디오·유튜브 · 실시간 위치 2분할</h4>
-          <p><b>상하 2배열 레이저 사각 포커스 대문</b>(PC·TV 8모니터 / 폰 메인+3D 레키+2×2 멀티 모니터+20개 메뉴 스와이프)으로 새 단장했습니다. <b>2분할 → 3분할 → 4분할</b> 통일 구조, <b>3D 레키</b> 입모양 립싱크·표정·날씨 4모션(비 눈닦기·눈 목도리·물털기·입김·<b>더위 오픈카 변신</b>), 국토교통부 공식 <b>「차량 견인·구난 운임 요금 표준계산서」</b>와 <b>스카이블루 접이식 문서 시트</b>, <b>만능카메라</b> 자동 채움, <b>내 주변 CCTV</b>(1화면 꽉 채우기·4분할·내위치+CCTV 지도·핀치 줌·2단 터치 전체화면·채널 스와이프 접기), <b>라디오 5테마·스피커 음소거</b>, <b>유튜브 전용 모니터</b>, <b>실시간 출동 위치 2분할</b>, <b>올인원 홍보영상 v16b</b>(1분 39초)과 <b>판플렛 v677</b>을 담았습니다.</p>
+          <p><b>상하 2배열 레이저 사각 포커스 대문</b>(PC·TV 8모니터 / 폰 메인+3D 레키+2×2 멀티 모니터+20개 메뉴 스와이프)으로 새 단장했습니다. <b>2분할 → 3분할 → 4분할</b> 통일 구조, <b>3D 레키</b> 입모양 립싱크·표정·날씨 4모션(비 눈닦기·눈 목도리·물털기·입김·<b>더위 오픈카 변신</b>), 국토교통부 공식 <b>「차량 견인·구난 운임 요금 표준계산서」</b>와 <b>스카이블루 접이식 문서 시트</b>, <b>만능카메라</b> 자동 채움, <b>내 주변 CCTV</b>(1화면 꽉 채우기·4분할·내위치+CCTV 지도·핀치 줌·2단 터치 전체화면·채널 스와이프 접기), <b>라디오 5테마·스피커 음소거</b>, <b>유튜브 전용 모니터</b>, <b>실시간 출동 위치 2분할</b>, <b>올인원 홍보영상 v16b 최종본</b>(1분 54초)과 <b>판플렛 v677</b>을 담았습니다.</p>
         </article>
         <article class="upd">
           <div class="v"><b>v622</b><time>2026-12-16</time><span class="tag">적용</span></div>
@@ -1080,7 +1080,7 @@
       <a href="https://rekka24h.kr/rekka-24h/privacy.html">개인정보처리방침</a>
       <a href="https://rekka24h.kr/rekka-24h/">24시 긴급출동 앱</a>
       <a href="#pamphlet">최신 판플렛(PNG·PDF)</a>
-      <a href="https://youtu.be/sx9fMo-tPLI">홍보영상</a>
+      <a href="#video">홍보영상</a>
       <a href="https://blog.naver.com/mokis4984">네이버 블로그</a>
     </div>
     <p class="copy">© 2026 렉카연대 긴급출동 서비스. 전국 24시 대형렉카 · 구난 · 견인 · 긴급출동. 요금은 국토교통부 표준요금표 기준이며 현장 상황에 따라 달라질 수 있습니다.</p>
@@ -1307,6 +1307,7 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
 #rk-vfs[hidden]{display:none!important}
 #rk-vfs .vfs-frame{position:absolute;inset:0;background:#000}
 #rk-vfs .vfs-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+#rk-vfs .vfs-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
 #rk-vfs .vfs-tap{position:absolute;inset:0;z-index:5;background:transparent;pointer-events:none;cursor:pointer}
 #rk-vfs.vfs-hide .vfs-tap{pointer-events:auto}
 #rk-vfs .vfs-top{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;align-items:center;gap:8px;
@@ -1360,6 +1361,9 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
   function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
   function vf() { return $('vframe') || document.querySelector('.vframe'); }
   function VID() { var f = vf(); return (f && f.getAttribute('data-yt')) || 'sx9fMo-tPLI'; }
+  /* v631 — 홍보영상을 유튜브 embed 대신 앱 안 최종본 mp4 로 틀 때 쓰는 손잡이 */
+  function MP4() { var f = vf(); return (f && f.getAttribute('data-mp4')) || ''; }
+  function MP4POSTER() { var f = vf(); return (f && f.getAttribute('data-poster')) || ''; }
   function TITLE() { var f = vf(); return (f && f.getAttribute('data-title')) || '렉카연대 24시 홍보영상'; }
 
   var SVG_LAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 9.5A7.5 7.5 0 0 1 19 7.2"/><path d="M19.5 3.6v3.9h-3.9"/><path d="M19.5 14.5A7.5 7.5 0 0 1 5 16.8"/><path d="M4.5 20.4v-3.9h3.9"/></svg>';
@@ -1411,6 +1415,22 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
   }
 
   function frameEl() { var f = $('vfs-frame'); return f ? f.querySelector('iframe') : null; }
+  function frameVid() { var f = $('vfs-frame'); return f ? f.querySelector('video') : null; }
+  /* 유튜브 iframe·앱 안 mp4 를 같은 이름으로 다룬다 */
+  function cmd(func, args) {
+    var v = frameVid();
+    if (v) {
+      try {
+        if (func === 'playVideo') { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else if (func === 'pauseVideo') v.pause();
+        else if (func === 'mute') v.muted = true;
+        else if (func === 'unMute') v.muted = false;
+        else if (func === 'setVolume') v.volume = Math.max(0, Math.min(1, ((args && args[0] != null) ? args[0] : 100) / 100));
+      } catch (e) {}
+      return true;
+    }
+    return ytCmd(func, args);
+  }
   function ytCmd(func, args) {
     var f = frameEl();
     if (!f || !f.contentWindow) return false;
@@ -1472,7 +1492,12 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
     var fe = fsEl();
     if (fe) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} return false; }
     var req = d.requestFullscreen || d.webkitRequestFullscreen;
-    if (!req) return false;
+    if (!req) {
+      /* 아이폰 사파리 — 문서 전체화면이 없으면 영상 자체를 네이티브 전체화면으로 */
+      var v = frameVid();
+      if (v) { try { if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); return true; } } catch (e4) {} }
+      return false;
+    }
     try {
       var p = req.call(d, { navigationUI: 'hide' });
       if (p && p.then) p.then(function () { lockLand(); wake(); paint(); })['catch'](function () {});
@@ -1507,6 +1532,22 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
     d.classList.remove('vfs-hide');
     $('vfs-title').textContent = TITLE();
     var o = ''; try { if (location.origin && location.origin !== 'null') o = '&origin=' + encodeURIComponent(location.origin); } catch (e0) {}
+    var m = MP4();
+    if (m) {
+      /* v631 — 홍보영상은 유튜브 iframe 대신 앱 안 최종본 mp4 를 큰 화면에서 바로 재생한다 */
+      $('vfs-frame').innerHTML = '<video id="vfs-mp4" src="' + m.replace(/"/g, '&quot;') + '"'
+        + (MP4POSTER() ? ' poster="' + MP4POSTER().replace(/"/g, '&quot;') + '"' : '')
+        + ' playsinline preload="auto" aria-label="' + TITLE().replace(/"/g, '&quot;') + '"></video>';
+      var mv = frameVid();
+      if (mv) {
+        mv.addEventListener('play', function () { S.playing = 1; paint(); });
+        mv.addEventListener('pause', function () { S.playing = 0; paint(); });
+        mv.addEventListener('volumechange', function () { S.muted = mv.muted ? 1 : 0; paint(); });
+        mv.addEventListener('ended', function () { try { mv.currentTime = 0; var pr = mv.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (eEnd) {} });
+        try { var pv = mv.play(); if (pv && pv.catch) pv.catch(function () { S.playing = 0; paint(); }); } catch (e1) {}
+      }
+      S.playing = 1; S.muted = 0;
+    } else {
     var src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(VID())
       + '?rel=0&modestbranding=1&playsinline=1&autoplay=1&enablejsapi=1&hl=ko' + o;
     $('vfs-frame').innerHTML = '<iframe src="' + src + '" title="' + TITLE().replace(/"/g, '&quot;')
@@ -1517,11 +1558,13 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
       setTimeout(ytPing, 400); setTimeout(ytPing, 1100);
     }
     S.playing = 1; S.muted = 0;
+    }
     paint();
     de().classList.add('rk-vfs-on');
     guardIframes();
     /* 원래 작은 모니터의 영상은 잠시 멈춘다(소리 겹침 방지) */
     try { var of = document.querySelector('.vframe iframe'); if (of && of.contentWindow) of.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); } catch (e1) {}
+    try { var iv0 = document.querySelector('.vframe video'); if (iv0) iv0.pause(); } catch (e2) {}
     wake();
   }
   function close() {
@@ -1531,17 +1574,18 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
     d.hidden = true;
     clearHide();
     var fr = $('vfs-frame'); if (fr) fr.innerHTML = '';
+    S.playing = 0;
     de().classList.remove('rk-vfs-on');
   }
   function togglePlay() {
     S.playing = S.playing ? 0 : 1;
-    ytCmd(S.playing ? 'playVideo' : 'pauseVideo');
+    cmd(S.playing ? 'playVideo' : 'pauseVideo');
     paint();
     wake();
   }
   function toggleMute() {
     S.muted = S.muted ? 0 : 1;
-    ytCmd(S.muted ? 'mute' : 'unMute');
+    cmd(S.muted ? 'mute' : 'unMute');
     paint();
     wake();
   }
