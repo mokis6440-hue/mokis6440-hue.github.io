@@ -1360,7 +1360,7 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
   function de() { return document.documentElement; }
   function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
   function vf() { return $('vframe') || document.querySelector('.vframe'); }
-  function VID() { var f = vf(); return (f && f.getAttribute('data-yt')) || 'sx9fMo-tPLI'; }
+  function VID() { var f = vf(); return (f && f.getAttribute('data-yt')) || ''; }   /* v631 — 지난 유튜브 영상 기본값·fallback 제거(최종본 mp4 로만 재생) */
   /* v631 — 홍보영상을 유튜브 embed 대신 앱 안 최종본 mp4 로 틀 때 쓰는 손잡이 */
   function MP4() { var f = vf(); return (f && f.getAttribute('data-mp4')) || ''; }
   function MP4POSTER() { var f = vf(); return (f && f.getAttribute('data-poster')) || ''; }
@@ -1548,6 +1548,7 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
       }
       S.playing = 1; S.muted = 0;
     } else {
+    if (!VID()) { wake(); return; }
     var src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(VID())
       + '?rel=0&modestbranding=1&playsinline=1&autoplay=1&enablejsapi=1&hl=ko' + o;
     $('vfs-frame').innerHTML = '<iframe src="' + src + '" title="' + TITLE().replace(/"/g, '&quot;')
