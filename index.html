@@ -1875,5 +1875,37 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
 })();
 </script>
 
+<!-- v791d — 플레이 스토어 12/26 오픈 전에는 죽은 링크 대신 안내 (오픈일 이후엔 그대로 이동) -->
+<style id="rk-store-note-style">
+#rk-store-note{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(14px);z-index:200;opacity:0;
+  pointer-events:none;display:flex;align-items:flex-start;gap:9px;box-sizing:border-box;
+  width:min(440px,calc(100vw - 28px));padding:12px 15px;border-radius:16px;background:rgba(11,42,69,.95);color:#eaf6ff;
+  font-size:12.8px;font-weight:800;line-height:1.55;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);
+  transition:opacity .22s,transform .24s;font-family:Pretendard,system-ui,-apple-system,sans-serif}
+#rk-store-note.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#rk-store-note span:last-child{flex:1 1 auto;min-width:0}
+#rk-store-note b{color:#8fe4ff}
+</style>
+<script>
+(function () {
+  var OPEN = new Date('2026-12-26T00:00:00+09:00').getTime();
+  var el = null, timer = 0;
+  function show() {
+    if (!el) { el = document.createElement('div'); el.id = 'rk-store-note'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.innerHTML = '<span aria-hidden="true">▶</span><span><b>플레이 스토어는 12/26 오픈 예정</b>이에요. 지금은 <b>웹으로 바로 열기</b>로 그대로 쓰실 수 있어요.</span>';
+    requestAnimationFrame(function () { el.classList.add('on'); });
+    clearTimeout(timer);
+    timer = setTimeout(function () { el.classList.remove('on'); }, 4200);
+  }
+  if (Date.now() >= OPEN) return;
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="kr.rekka24h.app"]') : null;
+    if (!a) return;
+    ev.preventDefault();
+    show();
+  }, true);
+})();
+</script>
+
 </body>
 </html>
