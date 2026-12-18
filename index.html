@@ -391,7 +391,8 @@
   .v611-top li{position:relative;padding-left:26px;font-size:14px;color:#2c3f55;font-weight:800}
   .v611-top li:before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:50%;
     background:linear-gradient(180deg,#38bdf8,#0284c7);box-shadow:0 0 0 4px rgba(56,189,248,.14)}
-  .v611-top li .tech{display:block;margin:3px 0 0 -26px;padding-left:26px;font-size:10.5px;color:#8496ab}
+  .v611-top li .tech{display:block;margin:3px 0 0 -26px;padding-left:26px;font-size:10.5px;color:#8496ab;white-space:normal;overflow-wrap:anywhere}
+  .v611-top ul,.v611-top li{min-width:0}
       .sig{display:inline-block;max-width:100%;margin-top:20px;background:linear-gradient(100deg,#0b2a45,#16456a);
     color:#ffd479;font-weight:900;font-size:13.5px;letter-spacing:-.01em;padding:10px 16px;border-radius:999px;
     box-shadow:0 12px 26px -16px rgba(11,42,69,.9)}
@@ -1122,6 +1123,11 @@
     #company .sigbox{margin-top:16px;padding:15px 18px;border-radius:16px;background:linear-gradient(135deg,#0b3a7a,#0e7490);color:#eaf6ff}
     #company .sigbox b{display:block;font-size:clamp(15px,1.7vw,19px);font-weight:900;line-height:1.5}
     #company .sigbox small{display:block;margin-top:7px;font-size:12.5px;font-weight:700;color:#bfe6ff;line-height:1.6}
+    #company .partnerbox{margin-top:16px;padding:14px 18px;border-radius:16px;background:#fff;border:1px solid #e4eefa;box-shadow:var(--shadow-s)}
+    #company .partnerbox b{display:block;font-size:12px;font-weight:900;color:#0f5c86;letter-spacing:.02em}
+    #company .pchips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 8px}
+    #company .pchips span{padding:7px 13px;border-radius:999px;border:1px solid #bae6fd;background:linear-gradient(140deg,#f0f9ff,#ecfeff);font-size:13px;font-weight:900;color:#0b4570;white-space:nowrap}
+    #company .partnerbox p{margin:0;font-size:12.5px;font-weight:700;color:#64748b;line-height:1.6}
     @media (max-width:900px){#company .idgrid{grid-template-columns:repeat(2,1fr)}}
     @media (max-width:640px){#company .svc{grid-template-columns:1fr}}
   </style>
@@ -1143,6 +1149,11 @@
         <div><b><em>🛠️</em>자체 개발 기술력</b><span>레키 AI 상담 · 전국 도로관제(CCTV·돌발) · 현장 서류 장바구니(현장 4컷·계산기·구난동의서)를 우리 손으로 만들고 운영합니다. 외주 봉합이 아니라 현장 목소리가 바로 코드가 됩니다.</span></div>
         <div><b><em>🚛</em>24시간 전국 출동 · 특수구난</b><span>승용부터 25톤 특장·대형 크레인까지, 새벽·공휴일에도 현장으로 나갑니다. 접수·배차·서류·정산이 한 흐름으로 이어집니다.</span></div>
         <div><b><em>📈</em>2027~2028 모빌리티 플랫폼 확장</b><span>물류·법인 ERP 연동과 보험·정비·플랫폼 제휴로, 현장에서 쌓인 데이터가 곧 더 나은 서비스가 되는 구조를 준비하고 있습니다.</span></div>
+      </div>
+      <div class="partnerbox">
+        <b>주요 협력 · 제휴 네트워크</b>
+        <div class="pchips"><span>라이드</span><span>금룡종합물류</span><span>B&amp;G로지스</span><span>HJ로지스</span><span>D&amp;B물류</span><span>서림지에프</span></div>
+        <p>물류·플랫폼 파트너와 전국 출동·정산 데이터를 같은 기준으로 맞춰 갑니다. 법인·물류 제휴 문의는 대표번호 <b>1599-4984</b> 또는 앱 [문의]로 받습니다.</p>
       </div>
       <div class="sigbox">
         <b>미래를 보다, 현실을 산다. 편리함을 내 손에. — 렉카연대 · 레키와 함께</b>
