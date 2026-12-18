@@ -1124,12 +1124,18 @@
     #company .sigbox b{display:block;font-size:clamp(15px,1.7vw,19px);font-weight:900;line-height:1.5}
     #company .sigbox small{display:block;margin-top:7px;font-size:12.5px;font-weight:700;color:#bfe6ff;line-height:1.6}
     #company .partnerbox{margin-top:16px;padding:14px 18px;border-radius:16px;background:#fff;border:1px solid #e4eefa;box-shadow:var(--shadow-s)}
-    #company .partnerbox b{display:block;font-size:12px;font-weight:900;color:#0f5c86;letter-spacing:.02em}
-    #company .pchips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 8px}
+    #company .partnerbox>b{display:block;font-size:12px;font-weight:900;color:#0f5c86;letter-spacing:.02em}
+    #company .hist{list-style:none;margin:10px 0 9px;padding:0;display:grid;gap:9px}
+    #company .hist li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:linear-gradient(140deg,#f7fbff,#f0f9ff);border:1px solid #e2f1fd}
+    #company .hist .k{font-size:12px;font-weight:900;color:#0b4570}
+    #company .hist .v{font-size:13px;font-weight:700;color:#33526b;line-height:1.6}
+    #company .hist .v b{color:#16374f;font-weight:900}
+    #company .pchips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
     #company .pchips span{padding:7px 13px;border-radius:999px;border:1px solid #bae6fd;background:linear-gradient(140deg,#f0f9ff,#ecfeff);font-size:13px;font-weight:900;color:#0b4570;white-space:nowrap}
     #company .partnerbox p{margin:0;font-size:12.5px;font-weight:700;color:#64748b;line-height:1.6}
     @media (max-width:900px){#company .idgrid{grid-template-columns:repeat(2,1fr)}}
     @media (max-width:640px){#company .svc{grid-template-columns:1fr}}
+    @media (max-width:560px){#company .hist li{grid-template-columns:1fr;gap:6px;align-items:start}}
   </style>
   <section class="sec" id="company">
     <div class="wrap">
@@ -1151,9 +1157,12 @@
         <div><b><em>📈</em>2027~2028 모빌리티 플랫폼 확장</b><span>물류·법인 ERP 연동과 보험·정비·플랫폼 제휴로, 현장에서 쌓인 데이터가 곧 더 나은 서비스가 되는 구조를 준비하고 있습니다.</span></div>
       </div>
       <div class="partnerbox">
-        <b>주요 협력 · 제휴 네트워크</b>
-        <div class="pchips"><span>라이드</span><span>금룡종합물류</span><span>B&amp;G로지스</span><span>HJ로지스</span><span>D&amp;B물류</span><span>서림지에프</span></div>
-        <p>물류·플랫폼 파트너와 전국 출동·정산 데이터를 같은 기준으로 맞춰 갑니다. 법인·물류 제휴 문의는 대표번호 <b>1599-4984</b> 또는 앱 [문의]로 받습니다.</p>
+        <b>주요 수행 이력 · 협력 네트워크</b>
+        <ul class="hist">
+          <li><div class="k">공항 대형 특수화물</div><div class="v">인천공항 ↔ 김포공항 <b>특수 화물차량(대형)</b> 긴급 견인 수행 — <b>아시아나에어포트(주)</b> 등</div></li>
+          <li><div class="k">물류 · 출동 네트워크</div><div class="v pchips"><span>라이드</span><span>금룡종합물류</span><span>B&amp;G로지스</span><span>HJ로지스</span><span>D&amp;B물류</span><span>서림지에프</span></div></li>
+        </ul>
+        <p>계약 금액·세부 조건은 공개하지 않고 <b>수행 이력</b>만 안내합니다. 법인·물류 제휴 문의는 대표번호 <b>1599-4984</b> 또는 앱 [문의]로 받습니다.</p>
       </div>
       <div class="sigbox">
         <b>미래를 보다, 현실을 산다. 편리함을 내 손에. — 렉카연대 · 레키와 함께</b>
