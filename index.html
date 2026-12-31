@@ -74,7 +74,7 @@
   "name": "렉카연대 · 레키와 함께",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Android, Web",
-  "softwareVersion": "v860",
+  "softwareVersion": "v906",
   "installUrl": "https://play.google.com/store/apps/details?id=kr.rekka24h.app",
   "url": "https://rekka24h.kr/rekka-24h/",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
@@ -821,7 +821,7 @@
 <div id="rk-notice" role="status">
   <div class="wrap">
     <span class="rk-notice-ic" aria-hidden="true">▶</span>
-    <p><span>플레이 스토어 <b>출시 준비 중</b>이에요.</span><span>지금은 <b>웹으로 바로</b> 쓰실 수 있어요.</span></p>
+    <p><span><b>플레이 스토어</b>에서 받으실 수 있어요.</span><span>지금은 <b>웹으로 바로</b> 쓰실 수 있어요.</span></p>
   </div>
 </div>
 
@@ -1611,7 +1611,7 @@
 
       <div class="upd-grid">
         <article class="upd next">
-          <div class="v"><b>v860</b><time>2026-12-27</time><span class="tag">현재 버전</span></div>
+          <div class="v"><b>v906</b><time>2026-12-31</time><span class="tag">현재 버전</span></div>
           <h4>현장 계산 AI 4종 실측 비교 · 첫 화면 큰 4버튼 · 사진 판독 5항목 · 도로 CCTV 4구분</h4>
           <p><b>일반 AI·범용 AI·포털 4종 실측 비교</b> — 2026-12-27 같은 문장으로 물었을 때 <b>5톤 윙바디 매송→청북→당진IC</b>는 레키만 <b>경유지 실거리 103.4km · 국토부 요금표 · 특장차·휴일 할증 · 부가세</b>까지 자동 계산해 <b>985,472원</b>(VAT 포함)과 <b>지도 100%</b>를 한 번에 보여 줍니다. 첫 화면은 <b>전화 · 레키 상담 · 표준요금 · 가입</b> 큰 4버튼과 <b>위치기반 자동 연결</b>로 정리했고, <b>만능카메라 사진 판독 5항목</b> 보강과 <b>9장 병합</b>(3대 → 1대)으로 판독이 더 정확해졌습니다. <b>도로 CCTV</b>는 <b>고속도로 · 일반국도 · 전용도로 · 시내도로</b> 4구분에 <b>내 주변 우선</b>, 말로 <b>복합 명령</b>을 내리면 창이 <b>포개져</b> 열립니다. 서류·CCTV·경로 화면에는 <b>[← 뒤로]</b> 버튼을 달고, 도로 CCTV 하단은 <b>3버튼</b> 한 줄로 정리했습니다.</p>
         </article>
@@ -2406,7 +2406,7 @@ html.rk-vfs-on,html.rk-vfs-on body{overflow:hidden!important}
   var el = null, timer = 0;
   function show() {
     if (!el) { el = document.createElement('div'); el.id = 'rk-store-note'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-    el.innerHTML = '<span aria-hidden="true">▶</span><span><b>플레이 스토어</b>로 설치할 수 있어요. 지금은 <b>웹으로 바로 열기</b>로 그대로 쓰실 수 있어요.</span>';
+    el.innerHTML = '<span aria-hidden="true">▶</span><span><b>플레이 스토어</b>에서 받으실 수 있어요. 지금은 <b>웹으로 바로 열기</b>로 그대로 쓰실 수 있어요.</span>';
     requestAnimationFrame(function () { el.classList.add('on'); });
     clearTimeout(timer);
     timer = setTimeout(function () { el.classList.remove('on'); }, 4200);
