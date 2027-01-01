@@ -1,5 +1,6 @@
 # 렉카연대 공식 홈페이지 — 검색엔진 | AI 크롤러 전체 허용
-# https://rekka24h.kr/  (기준일 2026-12-16 · 공식 도메인 rekka24h.kr · v611 판플렛·실시간 TV 반영)
+# https://rekka24h.kr/  (기준일 2027-01-01 · 공식 도메인 rekka24h.kr · 270번 AEO 요금표 20% 맛보기·Q/A·llms.txt 반영)
+# AI 비서용 안내 지도: https://rekka24h.kr/llms.txt
 
 User-agent: *
 Allow: /

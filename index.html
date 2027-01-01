@@ -8,6 +8,7 @@
 <meta name="description" content="미래를 보다, 현실을 산다. 편리함을 내 손에. — 렉카연대 · 레키와 함께. 레키 패밀리(아빠·엄마·아들·막내 딸)가 안내하는 렉카연대 24시 앱 — 유리 폴더·레키 TV·멀티 모니터 3탭, PC·TV 와이드 3단(1 실행·2-1 설정·2-2 서류)과 폰 우측 끌어오기, 바둑판 2→4→6→8칸·0.4초 꾹 자리교환·부채꼴 최근 창 독, 전용 관리자 잠금·권한 분리, 실전 견적서·청구·회원 정산·라이드 ERP, 레키 자가 화면 점검, 도로 CCTV 상황실 4+1, 공개 라이브 전국관제 4종(고객·기사·관리자·ENG), 64개 앱, 표준요금계산서·5개국어 통역. 공식 rekka24h.kr · 대표 1599-4984.">
 <meta name="keywords" content="렉카연대, 레키, 레키 패밀리, rekka24h.kr, 렉카, 대형렉카, 긴급출동, 구난, 견인, 24시 렉카, 전국 렉카, 실시간 TV, 레키 TV, 유리 폴더, 멀티 모니터, 바둑판, 64개 앱, 공개 라이브 전국관제, AI 음성상담, 도로 CCTV, 실시간 관제, 5개국어 통역, 무료 입점, 표준요금계산서, 실전 견적서, 회원 정산, 라이드 ERP, 전용 관리자, 자가 화면 점검, 1599-4984">
 <link rel="canonical" href="https://rekka24h.kr/">
+<link rel="alternate" type="text/markdown" href="https://rekka24h.kr/llms.txt" title="llms.txt — 렉카연대 안내 지도 (AI 비서용)">
 <meta name="theme-color" content="#EFF6FF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="렉카연대 · 레키와 함께">
@@ -125,14 +126,78 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "렉카연대 24시 앱은 무엇으로 시작하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "파란렉카 레키와 말로 이야기하거나 사진을 보내면 됩니다. 생활 모드와 견인 모드로 나뉘어 있고, 견인·구난·요금·서류는 견인 모드에서 바로 처리됩니다." } },
-    { "@type": "Question", "name": "요금은 어떻게 정해지나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "국토교통부 표준요금표의 거리 구간과 주간·야간·심야·휴일 할증을 적용합니다. 앱에서 차종·거리·적재·특장 여부를 확인한 뒤 표준요금계산서와 구난동의서로 바로 발급합니다." } },
-    { "@type": "Question", "name": "사업자등록증 사진 한 장으로 정말 무료인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "입점비와 월 관리비가 없습니다. 사업자등록증이나 자동차등록증 사진 한 장을 찍으면 상호·업종·전화번호가 자동으로 채워지고, 전국 검색 등록과 전용 홍보 페이지, 공유 링크까지 4단계로 발급됩니다." } },
-    { "@type": "Question", "name": "외국인 손님과도 상담할 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "영어·중국어·일본어·베트남어·한국어 5개국어 양방향 통역을 음성과 사진으로 지원합니다. 손님·사장님·기사가 함께 쓰는 3자 번역 상담방도 열립니다." } }
+    {
+      "@type": "Question",
+      "name": "렉카연대 24시 앱은 무엇으로 시작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "파란렉카 레키와 말로 이야기하거나 사진을 보내면 됩니다. 생활 모드와 견인 모드로 나뉘어 있고, 견인·구난·요금·서류는 견인 모드에서 바로 처리됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "요금은 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국토교통부 표준요금표의 거리 구간과 주간·야간·심야·휴일 할증을 적용합니다. 앱에서 차종·거리·적재·특장 여부를 확인한 뒤 표준요금계산서와 구난동의서로 바로 발급합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사업자등록증 사진 한 장으로 정말 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입점비와 월 관리비가 없습니다. 사업자등록증이나 자동차등록증 사진 한 장을 찍으면 상호·업종·전화번호가 자동으로 채워지고, 전국 검색 등록과 전용 홍보 페이지, 공유 링크까지 4단계로 발급됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "외국인 손님과도 상담할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "영어·중국어·일본어·베트남어·한국어 5개국어 양방향 통역을 음성과 사진으로 지원합니다. 손님·사장님·기사가 함께 쓰는 3자 번역 상담방도 열립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고속도로에서 견인하면 요금은 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국토교통부 「구난형 특수자동차 운임·요금표」로 차량 톤수 구간과 견인 거리로 정해집니다. 10km 이내는 구간별 기본 운임(2.5톤 미만 1구간 72,200원), 100km가 넘으면 10km마다 구간별 가산이 붙습니다. 고속도로 본선 작업은 10%, 야간(20:00~06:00)·휴일은 30% 할증이 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대형 화물차나 크레인 구난도 가능한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 가능합니다. 1톤부터 25톤 트랙터까지 화물차를 대형렉카·크레인으로 전국에서 구난합니다. 전복·추락·침수처럼 인양이 필요하면 구난장비(크레인)가 투입되고, 크레인 4시간 기본요금·초과 1시간 요금과 윈치(크레인 요금의 40%)가 구난 요금에 따로 더해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "출장정비·빵구(타이어 펑크) 기본요금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "출장정비 기본 15만~20만 원, 출장빵구(타이어 펑크 패치) 5만~10만 원입니다. 현장 긴급 전기·에어·연료 응급은 10만~15만 원에 부품 실비가 붙고, 야간·심야·휴일·고속도로 출동은 +20~50% 할증과 통행료 실비가 별도입니다. 출장정비는 국토교통부 고시 요금표가 없어 업체 시세 기준이라, 정확한 금액은 차종·위치를 확인한 뒤 안내합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "24시간 전국 어디까지 출동하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 연중무휴 24시간 365일 전국 17개 시·도에 출동합니다. 서울·경기·인천부터 제주까지, 고속도로 본선·항만·산업단지도 포함합니다. 전화 1599-4984 또는 문자 010-4949-1079로 위치와 차종을 알려 주시면 가장 가까운 기사님을 배차합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "표준요금계산서와 보험사 제출용 서류도 발행되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 표준요금계산서와 구난동의서를 현장에서 바로 발행합니다. 국토교통부 표준요금표로 계산한 표준요금계산서와 법정 서식(별지 제15호서식) 구난동의서를 차주 전자서명까지 받아 PNG·PDF로 저장·전송하고, 보험사 청구에 필요한 현장 사진과 함께 제출할 수 있습니다. 계산·발행은 앱의 표준요금계산서에서 무료로 합니다."
+      }
+    }
   ]
 }
 </script>
@@ -814,6 +879,81 @@
 .am-link b svg{flex:none;width:16px;height:16px;fill:none;stroke:#0369a1;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .am-link.am-off b svg{stroke:#64748b}
 </style>
+<style id="rk-aeo-270-style">
+/* ══ 270번 AEO — ① 국토부 공식 요금표 20% 맛보기(진짜 HTML table) ② Q./A. 5줄 직답 ══ */
+#official-fee .head,#qa .head{margin-bottom:clamp(16px,2vw,28px)}
+.aeo-tblcard{max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow-s);overflow:hidden}
+.aeo-fee{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(12.5px,1.1vw,15px)}
+.aeo-fee caption{padding:11px 16px;background:var(--soft);border-bottom:1px solid var(--line);text-align:left;
+  color:#3c5670;font-size:clamp(11.2px,1vw,13px);font-weight:800;line-height:1.45}
+.aeo-fee thead th{padding:10px 8px;background:linear-gradient(180deg,#12a8ee,#0284c7);color:#fff;font-weight:900;
+  line-height:1.28;letter-spacing:-.02em;font-size:clamp(11.8px,1.08vw,14.5px)}
+.aeo-fee thead th:first-child{width:42%;text-align:left;padding-left:16px}
+.aeo-fee thead th:nth-child(2){width:29%}
+.aeo-fee thead th:nth-child(3){width:29%}
+.aeo-fee tbody th{padding:11px 6px 11px 16px;text-align:left;vertical-align:middle;border-top:1px solid var(--line)}
+.aeo-fee tbody th b{display:block;color:var(--sky-d);font-size:1.1em;font-weight:900;line-height:1.25}
+.aeo-fee tbody th span{display:block;margin-top:2px;color:#4c637c;font-size:.9em;font-weight:700;line-height:1.35;word-break:keep-all}
+.aeo-fee tbody td{padding:11px 14px 11px 4px;text-align:right;vertical-align:middle;border-top:1px solid var(--line);
+  color:var(--navy);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.aeo-fee tbody tr:nth-child(even) th,.aeo-fee tbody tr:nth-child(even) td{background:#f7fbff}
+.aeo-note{max-width:880px;margin:12px auto 0;color:#4c637c;font-size:clamp(11.6px,1.02vw,13.2px);font-weight:700;line-height:1.55}
+.aeo-note b{color:var(--navy);font-weight:900}
+.aeo-go{display:flex;align-items:center;gap:12px;max-width:880px;margin:14px auto 0;padding:13px 16px 13px 20px;
+  border-radius:18px;background:linear-gradient(180deg,#12a8ee,#0284c7);color:#fff;font-weight:900;
+  font-size:clamp(15.5px,1.5vw,19px);letter-spacing:-.025em;line-height:1.3;
+  box-shadow:0 14px 30px -16px rgba(2,132,199,.85);transition:transform .15s ease}
+.aeo-go:hover{transform:translateY(-1px)}
+.aeo-go>span{flex:1 1 auto;min-width:0}
+.aeo-go small{display:block;margin-top:3px;font-size:clamp(11.5px,.98vw,13px);font-weight:800;color:#d9efff;letter-spacing:-.01em}
+.aeo-go .aeo-arr{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;
+  font-style:normal;font-size:18px;font-weight:900}
+.aeo-call{margin:10px 0 0;text-align:center;font-size:13px;font-weight:800;color:#4c637c}
+.aeo-call a{color:var(--sky-d);font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.aeo-qalist{max-width:900px;margin:0 auto;display:grid;gap:10px}
+.aeo-q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 16px 14px;box-shadow:0 10px 26px -22px rgba(10,45,80,.4)}
+.aeo-q h3{display:flex;gap:8px;font-size:clamp(14.5px,1.3vw,17px);font-weight:900;line-height:1.4;color:var(--navy)}
+.aeo-qk,.aeo-ak{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11.5px;font-weight:900;letter-spacing:0;margin-top:1px}
+.aeo-qk{color:#fff;background:linear-gradient(180deg,#12a8ee,#0284c7)}
+.aeo-q p{display:flex;gap:8px;margin-top:7px;color:#33485e;font-size:clamp(13px,1.1vw,14.6px);font-weight:600;line-height:1.6}
+.aeo-ak{color:#0a7a5f;background:var(--mint-l)}
+.aeo-q p b{color:var(--navy);font-weight:900}
+.aeo-nw{white-space:nowrap}
+@media(min-width:1000px){
+  .aeo-qalist{grid-template-columns:1fr 1fr;gap:10px 12px}
+  .aeo-q:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(min-width:1000px) and (min-height:540px){
+  #official-fee.sec,#qa.sec{padding-top:0;padding-bottom:0}
+  #official-fee>.wrap,#qa>.wrap{padding-top:8px;padding-bottom:10px}
+  #official-fee .head,#qa .head{margin-bottom:12px}
+  #official-fee .head h2,#qa .head h2{font-size:clamp(24px,2.3vw,31px);margin-top:8px}
+  #official-fee .head p,#qa .head p{margin-top:8px;font-size:clamp(13px,1.05vw,14.5px)}
+  #official-fee .aeo-fee caption{padding:8px 14px}
+  #official-fee .aeo-fee thead th,#official-fee .aeo-fee tbody th,#official-fee .aeo-fee tbody td{padding-top:8px;padding-bottom:8px}
+  #official-fee .aeo-note{margin-top:8px;font-size:12.6px;line-height:1.5}
+  #official-fee .aeo-go{margin-top:10px;padding:10px 14px 10px 18px;font-size:17px}
+  #official-fee .aeo-call{margin-top:6px;font-size:12px}
+  #qa .aeo-qalist{gap:8px 10px}
+  #qa .aeo-q{padding:9px 13px 10px;border-radius:14px}
+  #qa .aeo-q h3{font-size:clamp(14px,1.2vw,15.6px)}
+  #qa .aeo-q p{margin-top:5px;font-size:clamp(12.6px,1.02vw,13.8px);line-height:1.5}
+}
+@media(max-width:480px){
+  .aeo-fee thead th{padding:9px 6px}
+  .aeo-fee thead th:first-child{padding-left:12px;width:42%}
+  .aeo-fee thead th:nth-child(2){width:29%}
+  .aeo-fee thead th:nth-child(3){width:29%}
+  .aeo-fee caption{padding:10px 12px}
+  .aeo-fee tbody th{padding:10px 4px 10px 12px}
+  .aeo-fee tbody td{padding:10px 10px 10px 2px}
+  .aeo-qalist{gap:8px}
+  .aeo-q{padding:11px 13px 12px;border-radius:16px}
+  .aeo-q p{margin-top:6px;line-height:1.55}
+}
+@media(prefers-reduced-motion:reduce){.aeo-go{transition:none}.aeo-go:hover{transform:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -1442,6 +1582,86 @@
         <li>부산</li><li>대구</li><li>광주</li><li>대전</li><li>울산</li><li>세종</li>
         <li>강원</li><li>충북</li><li>충남</li><li>전북</li><li>전남</li><li>경북</li><li>경남</li><li>제주</li>
       </ul>
+    </div>
+  </section>
+
+
+  <!-- ── 270번 AEO ① 국토교통부 공식 요금표 20% 맛보기 — 진짜 HTML <table> ── -->
+  <section class="sec aeo-fee-sec" id="official-fee">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Official fee · 국토부 표준요금</span>
+        <h2>국토부 공식 요금표, <em>20% 맛보기</em></h2>
+        <p>「구난형 특수자동차 운임·요금표」 중 대표 3줄만 먼저 보여드립니다. 나머지 80%는 표준요금계산서가 차종·거리에 맞춰 자동으로 계산해 그대로 발행합니다.</p>
+      </div>
+      <div class="aeo-tblcard">
+        <table class="aeo-fee">
+          <caption>국토교통부 「구난형 특수자동차 운임·요금표」 대표 3줄 — 금액은 부가세 포함, 2020-10-01 시행</caption>
+          <thead>
+            <tr>
+              <th scope="col">구간 · 차종</th>
+              <th scope="col">10km 이내 견인운임</th>
+              <th scope="col">100km 초과 10km마다</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><b>1구간</b><span>2.5톤 미만<br>승용·SUV·1톤 화물차</span></th>
+              <td>72,200원</td>
+              <td>23,500원</td>
+            </tr>
+            <tr>
+              <th scope="row"><b>3구간</b><span>4~8톤<br>5톤 화물차</span></th>
+              <td>128,000원</td>
+              <td>39,200원</td>
+            </tr>
+            <tr>
+              <th scope="row"><b>5구간</b><span>12톤 이상<br>대형 화물차</span></th>
+              <td>174,500원</td>
+              <td>61,500원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aeo-note">금액은 모두 <b>부가세 포함</b>·100원 단위 반올림입니다. 하체작업비·구난장비(크레인)·윈치·안전조치비·보관료와 야간·휴일·고속도로 본선·위험물 할증은 계산서에서 차종·거리에 맞춰 자동으로 더해집니다.</p>
+      <a class="aeo-go" href="https://rekka24h.kr/rekka-24h/">
+        <span>상세 계산·발행은 <b>표준요금계산서</b>에서<small>차종·거리만 넣으면 국토부 표준요금 자동 계산 · 무료</small></span>
+        <i class="aeo-arr" aria-hidden="true">→</i>
+      </a>
+      <p class="aeo-call">전화 상담 <a href="tel:15994984"><b>1599-4984</b></a> · 24시간</p>
+    </div>
+  </section>
+
+  <!-- ── 270번 AEO ② 실제 고객 질문 Q./A. 5줄 직답 ── -->
+  <section class="sec sec-soft aeo-qa-sec" id="qa">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Q &amp; A · 직답</span>
+        <h2>고객이 가장 많이 묻는 <em>5가지</em></h2>
+        <p>첫 문장이 바로 답입니다. 더 자세한 계산·발행은 위 표준요금계산서에서 이어집니다.</p>
+      </div>
+      <div class="aeo-qalist">
+        <article class="aeo-q">
+          <h3><span class="aeo-qk">Q.</span> 고속도로에서 견인하면 요금은 어떻게 정해지나요?</h3>
+          <p><span class="aeo-ak">A.</span> <span><b>국토교통부 「구난형 특수자동차 운임·요금표」로 차량 톤수 구간과 견인 거리로 정해집니다.</b> 10km 이내는 구간별 기본 운임(2.5톤 미만 1구간 72,200원), 100km가 넘으면 10km마다 구간별 가산이 붙습니다. 고속도로 본선 작업은 10%, 야간(20:00~06:00)·휴일은 30% 할증이 적용됩니다.</span></p>
+        </article>
+        <article class="aeo-q">
+          <h3><span class="aeo-qk">Q.</span> 대형 화물차나 크레인 구난도 가능한가요?</h3>
+          <p><span class="aeo-ak">A.</span> <span><b>네, 가능합니다. 1톤부터 25톤 트랙터까지 화물차를 대형렉카·크레인으로 전국에서 구난합니다.</b> 전복·추락·침수처럼 인양이 필요하면 구난장비(크레인)가 투입되고, 크레인 4시간 기본요금·초과 1시간 요금과 윈치(크레인 요금의 40%)가 구난 요금에 따로 더해집니다.</span></p>
+        </article>
+        <article class="aeo-q">
+          <h3><span class="aeo-qk">Q.</span> 출장정비·빵구(타이어 펑크) 기본요금은 얼마인가요?</h3>
+          <p><span class="aeo-ak">A.</span> <span><b>출장정비 기본 15만~20만 원, 출장빵구(타이어 펑크 패치) 5만~10만 원입니다.</b> 현장 긴급 전기·에어·연료 응급은 10만~15만 원에 부품 실비가 붙고, 야간·심야·휴일·고속도로 출동은 +20~50% 할증과 통행료 실비가 별도입니다. 출장정비는 국토교통부 고시 요금표가 없어 업체 시세 기준이라, 정확한 금액은 차종·위치를 확인한 뒤 안내합니다.</span></p>
+        </article>
+        <article class="aeo-q">
+          <h3><span class="aeo-qk">Q.</span> 24시간 전국 어디까지 출동하나요?</h3>
+          <p><span class="aeo-ak">A.</span> <span><b>네, 연중무휴 24시간 365일 전국 17개 시·도에 출동합니다.</b> 서울·경기·인천부터 제주까지, 고속도로 본선·항만·산업단지도 포함합니다. 전화 1599-4984 또는 문자 <span class="aeo-nw">010-4949-1079</span>로 위치와 차종을 알려 주시면 가장 가까운 기사님을 배차합니다.</span></p>
+        </article>
+        <article class="aeo-q">
+          <h3><span class="aeo-qk">Q.</span> 표준요금계산서와 보험사 제출용 서류도 발행되나요?</h3>
+          <p><span class="aeo-ak">A.</span> <span><b>네, 표준요금계산서와 구난동의서를 현장에서 바로 발행합니다.</b> 국토교통부 표준요금표로 계산한 표준요금계산서와 법정 서식(별지 제15호서식) 구난동의서를 차주 전자서명까지 받아 PNG·PDF로 저장·전송하고, 보험사 청구에 필요한 현장 사진과 함께 제출할 수 있습니다. 계산·발행은 앱의 표준요금계산서에서 무료로 합니다.</span></p>
+        </article>
+      </div>
     </div>
   </section>
 
